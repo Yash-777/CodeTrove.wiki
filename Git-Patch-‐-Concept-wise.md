@@ -1,3 +1,61 @@
+Created a new Text category and moved Character Counter tool there; added Diffchecker, Text-Compare, and Beyond Compare links.
+
+On the source system (🖥️ local)
+```bash
+# 1. Include brand-new (untracked) files, otherwise they are silently skipped
+git add -N .
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   src/App.jsx
+        modified:   src/data/topics/index.js
+        new file:   src/pages/build/CharacterCounterPage.css
+        new file:   src/pages/build/CharacterCounterPage.jsx
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+# 2. Write all uncommitted changes to one patch file
+$ git diff HEAD --binary > D:/Text_category.patch
+```
+Quick check of what's inside:
+```bash
+$ git apply --stat D:/Text_category.patch
+ src/App.jsx                              |    2 +
+ src/data/topics/index.js                 |   13 +++++
+ src/pages/build/CharacterCounterPage.css |   13 +++++
+ src/pages/build/CharacterCounterPage.jsx |   71 ++++++++++++++++++++++++++++++
+ 4 files changed, 99 insertions(+)
+```
+On the other system (🖥️ local, then 🔁 push)
+```bash
+# 1. Get onto the same branch, up to date
+git fetch
+git switch <your-branch>
+git pull
+
+# 2. Dry run: verify the patch applies cleanly (changes nothing)
+# git diff HEAD --binary > ../my-branch-changes.patch
+git apply --check D:/Text_category.patch
+
+# 3. Apply it (working directory only, no commit created)
+git apply D:/Text_category.patch
+
+# 4. Review, then commit and push
+git status
+git diff
+git add .
+git commit -m "your message"
+git push
+```
+
+
+---
+
 Added a new Character Counter tool page, CSS, route, and registered it in JavaScript tools.
 
 Files `added/changed`:
@@ -11,7 +69,7 @@ Provided REF to copilot AI:
  * https://wordcounter.net/character-count
  * https://charactercounter.com/
 
-CharacterCounterPage.patch
+Text_category.patch
 
 ```patch
 diff --git a/src/App.jsx b/src/App.jsx
@@ -35,17 +93,29 @@ index cdfcf55..5af9862 100644
  
            <Route path="/store/profile" element={<RequireRole allow={ANY_LOGGED_IN}><ProfilePage /></RequireRole>} />
 diff --git a/src/data/topics/index.js b/src/data/topics/index.js
-index 2da9f9d..6560a89 100644
+index 2da9f9d..7f5e4ce 100644
 --- a/src/data/topics/index.js
 +++ b/src/data/topics/index.js
-@@ -67,6 +67,7 @@ export const CATEGORIES = [
-     })),
-     tools: [
+@@ -69,6 +69,19 @@ export const CATEGORIES = [
        { name: 'JS/JSON Validator', description: 'Catch syntax errors before you run the code.', internalTool: 'json-formatter', externalUrl: null },
-+      { name: 'Character Counter', description: 'Count characters, words, lines and common platform limits.', internalTool: 'character-counter', externalUrl: null },
      ],
    },
++  {
++    key: 'text',
++    label: 'Text',
++    color: '#10B981',
++    codeLang: 'text',
++    topics: [],
++    tools: [
++      { name: 'Character Counter', description: 'Count characters, words, lines and common platform limits.', internalTool: 'character-counter', externalUrl: null },
++      { name: 'Compare — Diffchecker', description: 'Compare text or files in a new tab.', internalTool: null, externalUrl: 'https://www.diffchecker.com/' },
++      { name: 'Compare — Text-Compare', description: 'Quick online text comparison.', internalTool: null, externalUrl: 'https://text-compare.com/' },
++      { name: 'Beyond Compare', description: 'Powerful local file comparison tool (heavy files).', internalTool: null, externalUrl: 'https://www.scootersoftware.com/' },
++    ],
++  },
    {
+     key: 'nodejs',
+     label: 'Node.js',
 diff --git a/src/pages/build/CharacterCounterPage.css b/src/pages/build/CharacterCounterPage.css
 new file mode 100644
 index 0000000..648f2ef
