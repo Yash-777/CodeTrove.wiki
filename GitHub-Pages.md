@@ -1,5 +1,9 @@
 
-https://github.com/Yash-777/CodeTrove/settings/pages
+GitHub Pages: https://github.com/Yash-777/CodeTrove/settings/pages
+
+https://github.com/Yash-777/CodeTrove/deployments/github-pages
+
+https://yash-777.github.io/CodeTrove/
 
 ----
 
