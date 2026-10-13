@@ -5,6 +5,13 @@ https://neil.fraser.name/software/JS-Interpreter/
 
 ----
 
+Text editor
+Remove Empty lines/Remove Duplicate lines - https://codebeautify.org/remove-empty-lines
+
+CSV: https://codebeautify.org/delimited-text-extractor
+
+----
+
 Compilers: https://onecompiler.com/html
 
 ---
