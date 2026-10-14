@@ -1,6 +1,8 @@
 
 #### [`CodeMirror`](https://codemirror.net/)
 
+https://manus.im/app/1NguHsx1n2bFrVOCJs03ES?from=web
+
 ---
 
  * https://www.allcsnotes.com/courses/javabackend
