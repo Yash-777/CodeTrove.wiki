@@ -1,6 +1,5 @@
 Prompt:
 
-```
 ### CodeTrove Development Guidelines
 
 - **Follow existing design:** Match the application's CSS, layout, component structure, fonts, colors, spacing, buttons, links, anchors, icons, and responsive behavior.
@@ -17,6 +16,5 @@ Prompt:
 - **Patch delivery:** Generate an incremental `.patch` against the latest project state and previous patches. Verify it using `git apply --check` and `git diff --check`.
 - **Scope control:** Change only what is necessary for the requested feature. Preserve existing functionality and unrelated user changes.
 - **Final response:** Provide the patch download link, exact patch application order and commands, a concise change summary, and any testing limitations.
-```
 
 Tip: After these guidelines, add your specific feature request, reference URLs, sample inputs/outputs, and expected behavior. This gives you a consistent starting prompt for every new CodeTrove tool.
