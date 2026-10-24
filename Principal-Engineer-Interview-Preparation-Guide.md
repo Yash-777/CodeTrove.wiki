@@ -1165,3 +1165,859 @@ Use this checklist to track revision:
 ## Final interview preparation note
 
 For every project on the resume, prepare a two-minute overview and a deeper technical walkthrough: architecture, your individual contribution, an important design choice, a difficult defect, testing strategy, deployment flow, and one measurable result. Where the resume does not specify a metric or implementation detail, retrieve it from your own project notes rather than inventing it.
+
+
+----
+
+# Resume-Based Interview Questions — Project Ownership, Behavioural, Java and Delivery
+
+> **Purpose:** A separate CodeTrove-ready Markdown guide containing the additional questions supplied for interview preparation.
+>
+> **Important:** Answers are reference drafts grounded in the resume where possible. For personal stories (greenfield architectural decisions, a Severity 2 incident, a wrong decision, quantified performance, or specific team conflict), replace the bracketed prompts with the exact facts you personally experienced. The resume confirms that the Firestore GraphQL service was implemented from scratch, DSPRO involved an OrientDB-to-MySQL migration and performance tuning, and the payment service included secure PSP integrations and webhook handling. It does **not** identify a specific Microsoft project or Severity 2 incident, so no incident details are invented here.
+
+## 1. Career Story, Role Evolution and Project Ownership
+
+<details>
+<summary><strong>Q1. What made you shift from full-stack development to frontend-focused roles, given that you worked full stack earlier in your career?</strong></summary>
+
+**Answer — what the interviewer is checking:** Whether the move was intentional, whether you understand both sides of the stack, and whether you can explain the value of your broader background.
+
+Earlier in my career, I worked across UI development, Java/J2EE services, database access and application support. That gave me a useful end-to-end understanding of how a user action moves through the UI, APIs, business logic and persistence layer. As project needs changed, I focused more heavily on the area where the team needed my contribution. In projects such as CDM, I worked on Angular UI components as well as Spring Boot APIs, so I was not limited to one layer.
+
+I would describe my career as broad full-stack experience with depth that varies by project, rather than saying I abandoned backend development. Understanding APIs, data contracts, validation, errors and performance helps me build better frontend features and collaborate more effectively with backend engineers.
+
+**Personalize:** Explain the actual reason for the role change in your career. Do not imply that you held a frontend-only role if the project responsibilities were mixed.
+</details>
+
+<details>
+<summary><strong>Q2. What were your contributions to a greenfield project, and what architectural decisions did you make?</strong></summary>
+
+**Answer — what the interviewer is checking:** Ownership from zero to production, architecture reasoning, trade-offs, and ability to separate personal decisions from team decisions.
+
+The clearest greenfield example in my resume is the Firestore service, described as a GraphQL service implemented from scratch. My responsibilities included implementing the services, providing GraphQL queries for consumers, participating in business requirement collection, and reviewing pull requests for code quality.
+
+For a greenfield service, I would first clarify use cases and data ownership, define the API contract, agree on validation and error conventions, establish authentication and authorization, and plan configuration, logging, testing and deployment. With GraphQL, I would pay particular attention to schema design, query boundaries, authorization at the resolver/service layer, input validation and avoiding excessive database calls. I would also define tests and a local development approach early so the service remains maintainable.
+
+**Personalize:** Identify which of these decisions you personally proposed or implemented, the alternatives considered, and why the selected design was appropriate. The resume does not enumerate all architecture decisions.
+</details>
+
+<details>
+<summary><strong>Q3. What are your roles and responsibilities in your current project?</strong></summary>
+
+**Answer — what the interviewer is checking:** A clear account of current work and individual accountability.
+
+My recent work includes two services. The Firestore service uses Node.js, TypeScript/JavaScript, GraphQL and Firebase Firestore; I implement service operations and GraphQL queries, clarify requirements with the business owner and review pull requests. The payment service generates checkout redirect URLs for selected regional payment service providers and processes payment status updates through asynchronous webhooks. I work on microservices, JWT verification, HMAC signature validation, reliable outbound integration patterns, integration tests, secure data handling, code reviews and Jenkins/Docker delivery.
+
+I also explain my work in terms of the full lifecycle: requirement clarification, design, implementation, testing, review, deployment support and troubleshooting. I distinguish what I personally implemented from decisions shared with the team.
+</details>
+
+<details>
+<summary><strong>Q4. What responsibilities did you handle, and what did you work on in the current sprint?</strong></summary>
+
+**Answer — what the interviewer is checking:** Whether you can connect sprint work to business outcomes and explain detail without rambling.
+
+I start with the sprint goal and the stories assigned to me. I clarify acceptance criteria and dependencies, break work into implementation and testing tasks, and communicate risks early. For each story, I explain the business behavior being delivered, the code or service I changed, the tests added, the review and deployment status, and any unresolved dependency.
+
+For a payment-service story, for example, I would explain whether the work concerned checkout URL generation, request signature validation, webhook processing or integration tests—but I would only name the specific task if it was actually in that sprint.
+
+**Personalize:** Prepare one real recent sprint story with the ticket goal, your contribution, challenge, tests and outcome.
+</details>
+
+<details>
+<summary><strong>Q5. How do you contribute to design, development, debugging and production support?</strong></summary>
+
+**Answer — what the interviewer is checking:** End-to-end engineering ownership.
+
+I clarify requirements and edge cases, identify affected components and integrations, discuss a design with relevant engineers, implement the change, add appropriate unit and integration tests, and submit a reviewable pull request. For debugging, I reproduce the problem where possible, inspect logs and recent changes, verify configuration and data, and use a debugger or profiler. For production support, I assess impact, coordinate with the responsible teams, prioritize mitigation, validate the fix and document the root cause and prevention actions.
+</details>
+
+## 2. Greenfield Work, Decisions and Correcting Course
+
+<details>
+<summary><strong>Q6. Do you like starting applications from scratch? What appeals to you about it?</strong></summary>
+
+**Answer — what the interviewer is checking:** Whether you understand both the opportunities and the costs of greenfield development.
+
+Yes, I enjoy greenfield work because it gives the team a chance to establish clear boundaries, useful conventions, testability, observability and secure defaults before complexity accumulates. My resume includes implementing the Firestore GraphQL service from scratch. I would not treat greenfield development as permission to over-engineer: the architecture should meet known requirements, support likely evolution and remain simple enough for the team to maintain.
+
+I also recognize the risks: requirements may change, estimates are uncertain, integrations can reveal hidden constraints, and a design that looks clean on paper may not fit real usage. I reduce those risks by validating assumptions early, delivering vertical slices and gathering feedback.
+</details>
+
+<details>
+<summary><strong>Q7. Describe a technical or product decision that turned out to be wrong and required adjustment.</strong></summary>
+
+**Answer — what the interviewer is checking:** Accountability, learning, evidence-based adjustment and absence of blame.
+
+Use a real example rather than claiming a story that did not happen. A strong answer follows this structure: **context → decision → assumption → evidence that contradicted it → adjustment → result → lesson**.
+
+A possible area to examine from my experience is a data-layer or query-design decision during the DSPRO OrientDB-to-MySQL migration. If a particular query or schema assumption proved unsuitable, I would explain the original reasoning, the actual issue found during validation or performance testing, how I changed the mapping/query/index strategy, and how I verified data integrity and performance.
+
+**Personalize:** The resume confirms the migration but does not say it involved a wrong decision. Use this example only if it matches an event you personally experienced; otherwise choose a true example.
+</details>
+
+<details>
+<summary><strong>Q8. What made the original solution unsuitable, and was it a technical issue or a design/customer issue?</strong></summary>
+
+**Answer — what the interviewer is checking:** Ability to distinguish symptoms from root cause and adapt to evidence.
+
+It can be either. A technical issue might be unacceptable latency, data inconsistency, an integration constraint or a design that is difficult to test. A product issue might be that the solution technically works but does not match the user workflow or clarified acceptance criteria. I first collect evidence—logs, metrics, test results and stakeholder feedback—then identify which assumption failed. I discuss the trade-offs, make the smallest safe adjustment, add regression coverage and confirm the revised behavior with the stakeholder.
+
+**Personalize:** Tie this answer to one real decision and name the evidence that caused the change.
+</details>
+
+<details>
+<summary><strong>Q9. Was there a time when you were heading in the wrong direction and had to get the work back on track?</strong></summary>
+
+**Answer — what the interviewer is checking:** Self-awareness, early detection, communication and course correction.
+
+I would explain a real case where an assumption, implementation approach or interpretation of requirements was not producing the intended result. Once I recognized the mismatch, I would stop expanding the wrong solution, validate the requirement with the relevant stakeholder, share the impact and alternatives with the team, and agree on a revised plan. I would then update the implementation and tests and document the learning so the same misunderstanding was less likely to recur.
+
+The key is to show that I surfaced the issue early, took responsibility and focused on the best outcome rather than defending the original approach.
+
+**Personalize:** Include the actual project, decision, evidence, people involved and measurable result.
+</details>
+
+<details>
+<summary><strong>Q10. How do you handle changing requirements after development has started?</strong></summary>
+
+**Answer — what the interviewer is checking:** Incremental delivery, change management and avoiding unnecessary rework.
+
+I assess the change before deciding whether to continue, pause or restructure the work. I clarify what changed and why, identify affected user flows, APIs, data contracts, tests and dependencies, and estimate the impact with the team. I prefer delivering a coherent vertical slice that can be reviewed and tested early rather than building a large module in isolation. If UX changes arrive later, early feedback and modular components reduce the cost of adjustment.
+
+I document the agreed change in the story or acceptance criteria, communicate scope and timeline impacts, and update regression tests. I do not blindly accept every change without discussing trade-offs, but I also do not treat the original requirement as fixed when valid new information arrives.
+</details>
+
+<details>
+<summary><strong>Q11. Do you prefer completing the whole module or building it piece by piece?</strong></summary>
+
+**Answer — what the interviewer is checking:** Judgment about delivery granularity, integration risk and feedback loops.
+
+I prefer building and validating the module in small, meaningful end-to-end slices. Each slice should provide a working path—for example, UI interaction, API contract, business behavior and tests—rather than only finishing isolated layers that cannot yet be validated. This exposes UX or integration mismatches earlier and makes progress visible.
+
+I still plan the overall module and architecture up front where needed. Incremental delivery is not the same as coding without a design; it means validating the design through controlled increments and adjusting based on feedback.
+</details>
+
+## 3. Requirements, UX, Figma and Stakeholder Collaboration
+
+<details>
+<summary><strong>Q12. How do you prefer to work with requirements—Figma screens, user stories or another format?</strong></summary>
+
+**Answer — what the interviewer is checking:** Whether you can turn incomplete inputs into implementable requirements.
+
+I use the format the team and stakeholders maintain, but I do not rely on a screen or a short story alone if behavior is ambiguous. I review the user story, Figma screens or design notes, acceptance criteria, API contracts and business rules together. I identify loading, empty, success, validation, permission, error and boundary states, plus responsive behavior and accessibility requirements where relevant.
+
+I ask focused questions about gaps, record decisions and confirm that the expected behavior is understood before implementation. During development, I keep the design and API owners involved when a change affects their contracts.
+</details>
+
+<details>
+<summary><strong>Q13. How do you ensure requirements are correctly collected and implemented?</strong></summary>
+
+**Answer — what the interviewer is checking:** Traceability from business need to delivered and tested behavior.
+
+I gather requirements from the product owner, business owner or client; resolve ambiguity; document business rules and acceptance criteria; identify dependencies and edge cases; and confirm the understanding with stakeholders. I translate the criteria into implementation tasks and tests. Before closing the story, I verify the happy path, validation failures, error handling and relevant integration flows, and ask QA or the business stakeholder to confirm expected behavior where appropriate.
+</details>
+
+<details>
+<summary><strong>Q14. After collecting requirements, do you start implementation immediately?</strong></summary>
+
+**Answer — what the interviewer is checking:** Planning and risk identification before coding.
+
+Not immediately if important details remain unresolved. I validate acceptance criteria, inspect the existing architecture, identify impacted services and data, check external dependencies, discuss design choices, and plan tests and deployment considerations. For a small, well-understood change, this can be lightweight; for a security-sensitive payment flow or database migration, I would spend more time on design, failure modes, data integrity and rollback planning.
+</details>
+
+<details>
+<summary><strong>Q15. Will you approach the client directly for requirement clarifications?</strong></summary>
+
+**Answer — what the interviewer is checking:** Communication, ownership and respect for team processes.
+
+Yes, when direct clarification is appropriate and consistent with the project’s communication model. My resume includes gathering functional specifications and technical requirements directly from business partners and payment service provider stakeholders. I prepare specific questions, describe the ambiguity and its impact, propose options when useful, and record the agreed decision so engineering, QA and product share the same understanding.
+</details>
+
+<details>
+<summary><strong>Q16. How do you handle a blocker that depends on another team?</strong></summary>
+
+**Answer — what the interviewer is checking:** Proactive communication, dependency management and escalation judgment.
+
+I first determine exactly what is blocked, what decision or artifact I need, and when it is required. I contact the relevant owner with concise context, evidence, the business impact and a specific request. I look for independent work that can continue safely, document assumptions rather than silently building on them, and update the team during stand-up or through the agreed tracking channel. If the blocker threatens a commitment, I escalate early with options and impact—not just a complaint. Once resolved, I validate the dependency and communicate the outcome.
+</details>
+
+## 4. Engineering Standards, Reviews, Testing and CSS
+
+<details>
+<summary><strong>Q17. Were there technical or quality areas you pushed the team to improve?</strong></summary>
+
+**Answer — what the interviewer is checking:** Leadership through standards and concrete engineering practices.
+
+My resume includes peer code reviews, SonarQube issue remediation, Fortify security fixes, automated tests, secure payment integration patterns and technical documentation. Areas I emphasize are readable code, clear responsibility boundaries, input validation, safe error handling, meaningful unit and integration tests, dependency/security findings, logging that avoids sensitive data, and repeatable builds and deployments.
+
+I aim to make standards practical: explain why a change matters, suggest a specific improvement, and apply the same criteria consistently. For a security-sensitive change, correctness and safe handling of secrets or personal data take priority over cosmetic preferences.
+</details>
+
+<details>
+<summary><strong>Q18. What is your experience with unit and automated testing, and what did you think of the tools?</strong></summary>
+
+**Answer — what the interviewer is checking:** Understanding of test levels, test quality and limitations of tools.
+
+My resume lists JUnit 5 and Mockito for Java testing, Selenium WebDriver and WebDriverJS for browser automation, Appium for mobile testing, and integration tests for payment flows and webhook notifications. Unit tests help validate isolated business logic quickly; Mockito can isolate collaborators. Integration tests validate boundaries such as persistence or external integrations, while end-to-end tests confirm important user workflows.
+
+Tools help automate repeatable checks, but a high test count does not guarantee useful coverage. I focus on meaningful assertions, edge cases, deterministic tests, readable failures and avoiding excessive mocking that simply tests implementation details. The appropriate test level depends on the risk and the behavior being verified.
+</details>
+
+<details>
+<summary><strong>Q19. How do you keep complex designs and styles organized in CSS?</strong></summary>
+
+**Answer — what the interviewer is checking:** Maintainability, consistency and debugging discipline.
+
+I keep styles organized by component or feature, reuse shared design tokens for colors, spacing and typography, and avoid broad selectors that unintentionally affect unrelated screens. I use clear naming conventions, keep responsive rules close to the component or feature they support, and avoid repeated overrides that make the cascade difficult to reason about. For complex screens, I inspect computed styles and the layout in browser developer tools and validate the main breakpoints.
+
+In Angular or another component-based UI, component-scoped styles can help where the framework supports them. I still check how styles interact with shared components and global styles.
+</details>
+
+<details>
+<summary><strong>Q20. How do you decide when to guide a junior developer and when to let them implement independently?</strong></summary>
+
+**Answer — what the interviewer is checking:** Delegation, coaching, risk awareness and trust.
+
+I consider the developer’s experience with the domain, the risk and reversibility of the change, and the clarity of the requirements. I give more direction when a task involves security, payment correctness, data migration or unfamiliar architecture. For lower-risk work, I agree on the expected outcome, interfaces and review checkpoints, then allow the developer to choose the implementation.
+
+I review the result against shared standards and explain the reasoning behind feedback. The goal is not to take over the task; it is to help the developer make sound decisions independently over time.
+</details>
+
+## 5. Existing Codebases, Frameworks and Distributed Teams
+
+<details>
+<summary><strong>Q21. How do you feel about working in a large existing application?</strong></summary>
+
+**Answer — what the interviewer is checking:** Adaptability, respect for existing systems and safe change management.
+
+I am comfortable working in established applications. Much of enterprise development involves understanding existing business rules, integrations and operational constraints rather than starting from zero. I first learn how the application is structured, how a request flows through it, how it is configured and tested, and how changes are released. I avoid large refactors while delivering a small feature unless a refactor is necessary to make the change safe.
+</details>
+
+<details>
+<summary><strong>Q22. How do you become familiar with an established codebase?</strong></summary>
+
+**Answer — what the interviewer is checking:** A systematic onboarding and debugging approach.
+
+I start with the README, architecture documents, build and run instructions, module structure, configuration and deployment pipeline. Then I trace one representative business flow from entry point through service and persistence layers, inspect tests and recent changes, and run the application or relevant tests locally. I ask domain experts focused questions and document findings as I learn. For the first change, I prefer a small, low-risk task that exercises the build, test and review process.
+</details>
+
+<details>
+<summary><strong>Q23. How do you feel about switching between frameworks or learning an unfamiliar framework?</strong></summary>
+
+**Answer — what the interviewer is checking:** Learning agility without overstating expertise.
+
+I am comfortable learning a framework when the project requires it. I begin with the framework’s core concepts, conventions, official documentation and a small working example. Then I map those concepts to what I already understand—component structure, dependency injection, routing, state, APIs, testing and build tooling—and implement a contained feature. I ask for review early and avoid copying patterns without understanding their lifecycle or trade-offs.
+
+My resume demonstrates work across Java/Spring, Angular/AngularJS, GWT, Node.js and GraphQL. I would be transparent about which framework I have used in production and which one I am still learning.
+</details>
+
+<details>
+<summary><strong>Q24. Have you worked with teams in different time zones? What helped or hindered success?</strong></summary>
+
+**Answer — what the interviewer is checking:** Cross-team communication and asynchronous collaboration.
+
+My resume includes collaboration with business and enterprise teams, including work associated with clients in Germany. For distributed work, I try to make decisions and blockers visible in written updates, document API contracts and assumptions, prepare concise questions before overlap hours, and avoid making a time-sensitive dependency wait without an owner. Clear ownership, agreed response expectations and useful handover notes help. Ambiguous requirements, undocumented decisions and relying only on meetings can hinder progress.
+
+**Personalize:** Describe the actual time-zone arrangement you experienced and one concrete example. Do not claim a specific distributed-team setup unless it is accurate.
+</details>
+
+<details>
+<summary><strong>Q25. What makes a good stand-up versus a bad stand-up?</strong></summary>
+
+**Answer — what the interviewer is checking:** Whether you understand the purpose of Agile ceremonies.
+
+A good stand-up is short, focused on progress toward the sprint goal, upcoming work and blockers. It helps the team coordinate dependencies and decide who needs a follow-up discussion. A bad stand-up becomes a lengthy status report to a manager, repeats details already available in the tracking tool, or raises blockers without assigning follow-up ownership. Technical problem-solving should usually continue with the relevant people after the meeting.
+</details>
+
+<details>
+<summary><strong>Q26. How do you communicate with different teams when there is a blocker?</strong></summary>
+
+**Answer — what the interviewer is checking:** Clarity, urgency calibration and collaboration.
+
+I communicate the problem in terms of impact and a specific request: what is failing, what evidence I have, what I need from the other team, and by when. For API or integration dependencies, I include the endpoint or contract, correlation/request identifiers where safe, relevant timestamps and a sanitized error. I keep the product owner or lead informed if delivery is at risk, propose a workaround only when it is safe, and document the final resolution.
+</details>
+
+<details>
+<summary><strong>Q27. What makes a good code review?</strong></summary>
+
+**Answer — what the interviewer is checking:** Quality judgment and constructive collaboration.
+
+A good review checks whether the change satisfies the requirement and handles failure cases, security, performance, maintainability and test coverage. Comments should be specific and explain the risk or reasoning. I distinguish blockers from suggestions, avoid personal criticism, and keep the patch focused. For substantial changes, I prefer reviewing the design and boundaries early rather than discovering architectural problems after a large implementation is complete.
+</details>
+
+## 6. Incidents, Debugging, RCA and Performance
+
+<details>
+<summary><strong>Q28. Describe a Severity 2 incident you worked on in the Microsoft project mentioned in your resume.</strong></summary>
+
+**Answer — what the interviewer is checking:** Incident ownership, prioritization, diagnosis, communication and prevention.
+
+**The supplied resume text does not identify a Microsoft project or document a Severity 2 incident. Do not present a made-up incident as fact.** Prepare the real event using this structure:
+
+- **Impact:** What user or business function was affected? How widespread was it?
+- **Severity:** Why did the incident meet the team’s Sev 2 definition?
+- **Detection and triage:** How was it reported, and what did you check first?
+- **Your role:** What did you personally investigate, change or coordinate?
+- **Root cause:** What evidence confirmed the cause?
+- **Mitigation and resolution:** How was service restored, and how was the fix verified?
+- **Prevention:** What tests, monitoring, alerting, runbook or design change followed?
+
+A concise answer might begin: “During [project/time], we had a Sev 2 issue affecting [verified impact]. I owned [your actual responsibility]. I examined [logs/metrics/recent changes], identified [confirmed root cause], and worked with [teams] to [mitigation]. We verified recovery using [evidence] and followed up with [prevention].”
+
+**Personalize all bracketed details from the real incident.**
+</details>
+
+<details>
+<summary><strong>Q29. How do you debug an application when it fails in QA or UAT?</strong></summary>
+
+**Answer — what the interviewer is checking:** A repeatable diagnosis process rather than random code changes.
+
+I first obtain the exact steps, expected versus actual behavior, timestamps, environment and test data from QA. I check logs and recent deployments, compare configuration across environments, reproduce the issue locally or in a safe test environment, and trace the request through the affected layers. I use breakpoints, database queries or API tools as appropriate. After finding the cause, I add a targeted fix and regression test, ask QA to retest the original scenario and related edge cases, and document any environment-specific factor.
+</details>
+
+<details>
+<summary><strong>Q30. What is Root Cause Analysis (RCA)?</strong></summary>
+
+**Answer — what the interviewer is checking:** Whether you can separate the cause from the symptom and prevent recurrence.
+
+RCA is a structured investigation to identify why an incident occurred, not just what failed immediately. I gather a timeline, logs, metrics, recent changes and reproduction evidence; form and test hypotheses; identify the causal failure; and distinguish contributing factors from the trigger. The follow-up should include corrective actions with owners—such as a code fix, regression test, alert, runbook or process change. An RCA should be blameless and evidence-based.
+</details>
+
+<details>
+<summary><strong>Q31. How do you identify and resolve a slow SQL query?</strong></summary>
+
+**Answer — what the interviewer is checking:** Practical database diagnosis and awareness of trade-offs.
+
+I first identify the actual slow query using application timings, database slow-query logs or monitoring. I reproduce it with representative data and inspect its execution plan. I check whether predicates and joins use appropriate indexes, whether the query scans too many rows, whether it returns unnecessary columns or records, and whether joins or subqueries can be simplified. I also inspect table statistics, lock waits and transaction behavior if relevant.
+
+I change one factor at a time and compare execution time, rows examined and the execution plan. Indexes can improve reads but add storage and write overhead, so I validate the impact rather than adding indexes blindly. My resume includes SQL tuning with MySQL Workbench and application logs.
+</details>
+
+<details>
+<summary><strong>Q32. How do you monitor slow or long-running MySQL queries, and which tools have you used?</strong></summary>
+
+**Answer — what the interviewer is checking:** Familiarity with both application-level and database-level evidence.
+
+My resume specifically mentions MySQL Workbench and application logs for SQL tuning. Depending on the environment and permissions, I would also use the MySQL slow query log, `EXPLAIN` or `EXPLAIN ANALYZE` where supported, Performance Schema, and database monitoring dashboards. I correlate query timing with request latency and workload, examine the plan and rows examined, and compare measurements before and after the fix. I would only claim direct production use of a tool if I had actually used it.
+</details>
+
+<details>
+<summary><strong>Q33. How do you investigate a performance problem in a Java application?</strong></summary>
+
+**Answer — what the interviewer is checking:** Evidence-led profiling and ability to distinguish CPU, memory, I/O and database bottlenecks.
+
+I establish a baseline and identify which operation is slow. I examine application logs and request timings, then use a profiler such as VisualVM—which is listed in my resume—to inspect CPU hotspots, thread activity and memory behavior. I check database time, external calls, repeated work, object allocation and concurrency. I optimize the bottleneck identified by evidence, run representative tests and compare the same metrics before and after. I avoid assuming that a slow endpoint is necessarily a Java-code problem; it may be database, network or dependency latency.
+</details>
+
+<details>
+<summary><strong>Q34. How do you validate that a performance fix worked?</strong></summary>
+
+**Answer — what the interviewer is checking:** Measurement discipline and honesty about results.
+
+I define a baseline before changing the code: for example, median and tail latency, throughput, CPU/memory usage, query duration or error rate under a representative workload. I rerun the same scenario after the fix, verify correctness and compare the measurements under similar conditions. I also check for regressions in other operations and monitor after deployment. I do not claim a percentage improvement unless I have the measured before-and-after values.
+
+**Personalize:** Add a real result from your project only if you have reliable measurements.
+</details>
+
+<details>
+<summary><strong>Q35. How do you debug locally using Eclipse, and how do you debug a Java application on a server?</strong></summary>
+
+**Answer — what the interviewer is checking:** Debugger fundamentals and production safety.
+
+Locally in Eclipse, I set breakpoints, run the application in Debug mode, reproduce the issue, inspect variables and the call stack, step through code, and evaluate expressions carefully. I also inspect logs and test data so the issue can be reproduced reliably.
+
+For remote debugging, the JVM must be started with the appropriate JDWP debugging configuration and a reachable debugging port. I would use an authenticated, network-restricted route or secure tunnel and avoid exposing the debug port publicly. Attaching a debugger to production can pause threads or expose sensitive state, so I prefer logs, metrics, traces and a safe reproduction environment first. Remote debugging is used only with authorization and operational approval.
+</details>
+
+## 7. Java Core, Collections, Functional Programming and Exceptions
+
+<details>
+<summary><strong>Q36. What Java version are you using, and what are its important features?</strong></summary>
+
+**Answer — what the interviewer is checking:** Whether you can distinguish versions used across projects and explain relevant features.
+
+My resume lists Java 8 and Java 17. DSPRO was upgraded to Java 17, and the payment service uses Java 17. Java 8 introduced major features such as lambda expressions, the Stream API, functional interfaces, `Optional` and the modern Date-Time API. Java 17 is an LTS release and includes language and runtime improvements such as records, sealed classes and pattern matching for `instanceof`, which can reduce boilerplate and improve modeling. The exact feature set available depends on the project's compiler and runtime version.
+
+**Personalize:** State the version used by the specific project being discussed, not just the newest version you know.
+</details>
+
+<details>
+<summary><strong>Q37. What is the difference between `==` and `.equals()` for Strings?</strong></summary>
+
+**Answer — what the interviewer is checking:** Reference identity versus logical equality.
+
+For object references, `==` checks whether both references point to the same object. `String.equals()` compares the sequence of characters. For example:
+
+```java
+String a = new String("Java");
+String b = new String("Java");
+
+System.out.println(a == b);      // false: different objects
+System.out.println(a.equals(b)); // true: same text
+```
+
+String literals may be interned, so two identical literals can refer to the same object; this is why `==` can appear to work in a simple example. For String content comparison, use `.equals()` or `Objects.equals(a, b)` when null safety is needed.
+</details>
+
+<details>
+<summary><strong>Q38. What is the difference between checked and unchecked exceptions? What are compile-time and runtime exceptions?</strong></summary>
+
+**Answer — what the interviewer is checking:** Java exception hierarchy and compiler enforcement.
+
+Checked exceptions are exceptions other than `RuntimeException` and its subclasses and `Error`; the compiler requires them to be caught or declared. Examples include `IOException` and `SQLException`. Unchecked exceptions include `RuntimeException` subclasses, such as `NullPointerException` and `IllegalArgumentException`, and `Error` subclasses. They are not required to be caught or declared.
+
+“Compile-time exception” is an informal phrase often used for checked exceptions; the exception itself normally occurs at runtime, while the compiler enforces handling rules. Compile errors such as a syntax error are not Java exceptions.
+</details>
+
+<details>
+<summary><strong>Q39. How do you handle exceptions in Java applications?</strong></summary>
+
+**Answer — what the interviewer is checking:** Correct error boundaries, useful diagnostics and not hiding failures.
+
+I catch exceptions where I can recover, add meaningful context, or translate a lower-level failure into an appropriate application/API error. I avoid empty catch blocks and do not catch broad `Exception` or `Throwable` without a clear reason. I log enough information to diagnose the failure but do not expose secrets, tokens, payment details or personal data. At API boundaries, I return consistent error responses and use centralized handling where appropriate. I preserve the original cause when wrapping an exception.
+</details>
+
+<details>
+<summary><strong>Q40. What is `Optional` in Java 8, and how does it help avoid `NullPointerException`?</strong></summary>
+
+**Answer — what the interviewer is checking:** Correct use of optional values rather than treating `Optional` as a universal null replacement.
+
+`Optional<T>` represents a value that may or may not be present. It encourages callers to handle absence explicitly:
+
+```java
+Optional<String> name = findName();
+String displayName = name.orElse("Unknown");
+```
+
+Useful methods include `isPresent()`, `ifPresent()`, `map()`, `flatMap()`, `orElse()` and `orElseGet()`. `orElse()` evaluates its fallback argument eagerly, while `orElseGet()` evaluates the supplier only when the value is absent. Optional is commonly useful as a return type; it should not be used indiscriminately for every field or parameter, and calling `get()` without checking defeats its purpose.
+</details>
+
+<details>
+<summary><strong>Q41. What are lambda expressions, `Function` and `Predicate`? Explain the syntax.</summary>
+
+**Answer — what the interviewer is checking:** Functional interfaces and the Java 8 functional programming model.
+
+A lambda is a concise implementation of a functional interface—an interface with one abstract method.
+
+```java
+Predicate<Integer> positive = n -> n > 0;
+Function<String, Integer> length = s -> s.length();
+
+System.out.println(positive.test(5)); // true
+System.out.println(length.apply("Java")); // 4
+```
+
+`Predicate<T>` accepts a value and returns a boolean through `test()`. `Function<T, R>` transforms a value of type `T` into a result of type `R` through `apply()`. Lambdas are useful with Streams, callbacks and small behavior parameters. I keep them readable and avoid complex multi-step logic inside a single expression.
+</details>
+
+<details>
+<summary><strong>Q42. What is the difference between Java Streams and Collections?</strong></summary>
+
+**Answer — what the interviewer is checking:** Data storage versus data processing.
+
+A Collection stores and manages elements in structures such as `List`, `Set` or `Map`. A Stream is a pipeline for processing a source through operations such as `filter`, `map`, `sorted` and terminal operations such as `collect` or `forEach`. Streams do not themselves store the data and are generally consumed once. Intermediate operations are lazy until a terminal operation executes.
+
+I use Collections when I need to store, mutate or repeatedly access data. I use Streams for readable transformations and aggregations, especially when operations compose naturally. For complex control flow, mutation-heavy logic or performance-sensitive loops, a conventional loop may be clearer. Parallel streams should be used only after considering workload, shared state and execution costs.
+</details>
+
+<details>
+<summary><strong>Q43. How do you handle `OutOfMemoryError` in Java, and how do you prevent it in production?</strong></summary>
+
+**Answer — what the interviewer is checking:** JVM memory fundamentals and safe incident handling.
+
+`OutOfMemoryError` means the JVM could not satisfy a memory allocation. I first inspect the error type and JVM/container memory limits, heap usage, garbage-collection logs and recent workload changes. If safe and configured, I capture a heap dump and analyze it with a tool such as Eclipse Memory Analyzer. I look for retained object graphs, unbounded caches, collections growing without limits, large payloads, leaks and excessive concurrency. I also distinguish Java heap exhaustion from metaspace, direct-buffer or native-memory exhaustion.
+
+Prevention includes realistic heap/container sizing, bounded caches and queues, streaming large files instead of loading everything into memory, closing resources, controlling concurrency, monitoring GC and memory trends, and load testing. Restarting may restore service temporarily but does not fix the root cause. Catching `OutOfMemoryError` and continuing normally is generally unsafe.
+</details>
+
+<details>
+<summary><strong>Q44. What is a deadlock in Java, and how does it occur?</strong></summary>
+
+**Answer — what the interviewer is checking:** Thread synchronization and concurrency diagnosis.
+
+A deadlock occurs when threads wait indefinitely for locks held by each other. For example, thread A holds lock 1 and waits for lock 2, while thread B holds lock 2 and waits for lock 1. I reduce risk by acquiring multiple locks in a consistent order, minimizing nested locking, using higher-level concurrency utilities where appropriate and keeping synchronized sections small. During diagnosis, I capture a thread dump and inspect blocked threads and lock ownership.
+</details>
+
+<details>
+<summary><strong>Q45. What is the purpose of a synchronized block?</strong></summary>
+
+**Answer — what the interviewer is checking:** Mutual exclusion and memory visibility.
+
+A `synchronized` block acquires a monitor lock before entering and releases it when leaving, including when an exception exits the block. It allows only one thread at a time to execute the protected section for the same monitor and establishes memory-visibility guarantees around lock acquisition and release. The lock object matters: synchronizing on different objects does not protect the same shared state. I use synchronization only around the state that needs protection and avoid long-running operations inside the critical section.
+</details>
+
+<details>
+<summary><strong>Q46. What is the difference between `HashMap` and `ConcurrentHashMap`?</strong></summary>
+
+**Answer — what the interviewer is checking:** Thread safety, concurrency and null handling.
+
+`HashMap` is not thread-safe for concurrent modification without external coordination. `ConcurrentHashMap` supports concurrent access and updates using concurrency-aware implementation strategies, making it suitable for shared maps accessed by multiple threads. `ConcurrentHashMap` does not allow null keys or values, while `HashMap` permits one null key and null values. Compound operations should use atomic methods such as `computeIfAbsent`, `compute` or `putIfAbsent` rather than separate check-then-act operations.
+</details>
+
+<details>
+<summary><strong>Q47. What is the purpose of the garbage collector? Can you call it in every method?</strong></summary>
+
+**Answer — what the interviewer is checking:** JVM memory management and the difference between requesting GC and guaranteeing it.
+
+The garbage collector reclaims heap memory occupied by objects that are no longer reachable. Calling `System.gc()` requests that the JVM consider garbage collection; it does not guarantee an immediate collection. Calling it in every method can add overhead and disrupt performance without solving a memory leak. I rely on normal GC behavior and investigate allocation rates, retained objects and memory pressure with monitoring and profiling tools instead.
+</details>
+
+<details>
+<summary><strong>Q48. Why is the Java 8 Date-Time API better than `java.util.Date` and `Calendar`?</strong></summary>
+
+**Answer — what the interviewer is checking:** Modern date/time modeling and timezone correctness.
+
+The `java.time` API provides clearer types such as `LocalDate`, `LocalTime`, `LocalDateTime`, `Instant`, `ZonedDateTime` and `Duration`. Most core types are immutable and thread-safe, and the API distinguishes a calendar date from an absolute instant and a timezone-aware date/time. This makes code easier to reason about and reduces error-prone manual timezone calculations. For timestamps exchanged between services, `Instant` is often appropriate; for a business date without a time, `LocalDate` is usually clearer.
+</details>
+
+<details>
+<summary><strong>Q49. What is a default constructor, and how do you call it?</strong></summary>
+
+**Answer — what the interviewer is checking:** Constructor rules and object initialization.
+
+If a class declares no constructor, Java provides a default no-argument constructor. It initializes fields to their default values and invokes the superclass constructor. If any constructor is explicitly declared, the compiler does not automatically add the default constructor.
+
+```java
+class Employee {
+    Employee() {
+        // explicit no-argument constructor
+    }
+}
+
+Employee employee = new Employee();
+```
+
+A constructor is invoked with `new` when creating an instance, or through `this(...)`/`super(...)` as the first statement in a constructor to delegate to another constructor or superclass constructor. The exact term “default constructor” technically refers to the one supplied by the compiler.
+</details>
+
+<details>
+<summary><strong>Q50. Can we throw an `Error` in Java?</strong></summary>
+
+**Answer — what the interviewer is checking:** Understanding of `Throwable`, `Exception` and serious JVM/application failures.
+
+Technically, code can throw an instance of `Error` because `Error` extends `Throwable`. However, `Error` represents serious problems that applications generally should not try to handle as ordinary business exceptions—for example, `OutOfMemoryError` or `StackOverflowError`. I normally throw an appropriate application exception for expected failure conditions and avoid using `Error` to represent routine business errors. Catching `Throwable` broadly is dangerous because it also catches serious JVM-level failures.
+</details>
+
+<details>
+<summary><strong>Q51. How do you answer “Will this program compile?” or “What is the output?” questions?</strong></summary>
+
+**Answer — what the interviewer is checking:** Careful reasoning about Java syntax, types, initialization and runtime behavior.
+
+I trace the code in a fixed order: check syntax and type rules first; identify overload resolution and access restrictions; trace static initialization and instance initialization; then follow execution statement by statement, tracking variable values, references, exceptions and loop conditions. I distinguish compile-time errors from runtime exceptions and output. If a rule is unfamiliar, I explain the assumption instead of guessing. For tricky String, inheritance, exception or concurrency examples, I test a minimal version locally after reasoning through it.
+</details>
+
+## 8. Streams Coding and Employee Salary Filter
+
+<details>
+<summary><strong>Q52. Write a program to get employees whose salary is greater than or equal to 10,000.</strong></summary>
+
+**Answer — what the interviewer is checking:** Collections, Stream filtering, object access and numeric comparison.
+
+```java
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.stream.Collectors;
+
+class Employee {
+    private final String name;
+    private final BigDecimal salary;
+
+    Employee(String name, BigDecimal salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    public String getName() { return name; }
+    public BigDecimal getSalary() { return salary; }
+
+    @Override
+    public String toString() {
+        return name + " : " + salary;
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        List<Employee> employees = List.of(
+            new Employee("Asha", new BigDecimal("9500")),
+            new Employee("Ravi", new BigDecimal("10000")),
+            new Employee("Maya", new BigDecimal("12500"))
+        );
+
+        List<Employee> result = employees.stream()
+            .filter(e -> e.getSalary().compareTo(new BigDecimal("10000")) >= 0)
+            .collect(Collectors.toList());
+
+        result.forEach(System.out::println);
+    }
+}
+```
+
+`filter` retains employees whose salary is at least 10,000. `BigDecimal` is useful for precise decimal amounts; for an ordinary integer salary example, an `int` or `long` field would also be fine. In production, I would avoid recreating the threshold inside the predicate and would handle null salary values according to the domain rules.
+</details>
+
+## 9. Hibernate, JPA and Persistence
+
+<details>
+<summary><strong>Q53. Have you used Hibernate? Why do we need it?</strong></summary>
+
+**Answer — what the interviewer is checking:** ORM fundamentals and practical understanding of persistence behavior.
+
+Yes. My resume includes Hibernate and Spring Data JPA in enterprise applications, including ClicTest/TestPace and Java/Spring services. Hibernate is an ORM framework that maps Java objects to relational tables and manages entity persistence, relationships, queries and the persistence context. It can reduce repetitive JDBC mapping code and supports transaction integration, but it does not eliminate the need to understand SQL, schema design, indexing, transactions or query plans.
+
+I pay attention to fetch strategies, N+1 queries, transaction boundaries, entity state, cascade behavior and generated SQL. For complex or performance-sensitive operations, I inspect the SQL and choose the appropriate query approach.
+</details>
+
+<details>
+<summary><strong>Q54. What is the difference between `save()` and `saveAndFlush()` in Spring Data JPA?</strong></summary>
+
+**Answer — what the interviewer is checking:** Persistence-context behavior versus database synchronization.
+
+`save()` persists a new entity or merges a detached entity according to Spring Data JPA’s implementation and entity state. The SQL may not execute immediately because changes can remain queued in the persistence context until flush or transaction commit.
+
+`saveAndFlush()` saves the entity and explicitly flushes pending persistence-context changes to the database. A flush synchronizes SQL changes; it does **not** by itself commit the transaction. Constraints or database errors may surface at flush time rather than later. I use explicit flushing only when the application needs that synchronization point, because frequent flushes can reduce batching efficiency.
+</details>
+
+<details>
+<summary><strong>Q55. What is the difference between lazy and eager loading?</strong></summary>
+
+**Answer — what the interviewer is checking:** Entity relationship fetching and performance implications.
+
+Lazy loading defers fetching a related entity or collection until it is accessed, subject to the persistence context and provider behavior. Eager loading requests the related data as part of loading the entity, though the exact SQL strategy can vary. Lazy loading can avoid unnecessary data retrieval but may cause N+1 queries or fail when accessed outside an active persistence context. Eager loading can retrieve too much data.
+
+I choose the fetch strategy based on the use case and query shape, and use explicit fetch joins, entity graphs or projections when appropriate. I validate actual SQL rather than assuming that “eager” always means one join.
+</details>
+
+<details>
+<summary><strong>Q56. What is the difference between update and merge in Hibernate/JPA?</strong></summary>
+
+**Answer — what the interviewer is checking:** Entity state, persistence context identity and detached objects.
+
+In JPA, `EntityManager.merge(detachedEntity)` copies the detached entity’s state into a managed instance and returns that managed instance; the supplied object itself does not become managed merely because `merge` was called. In Hibernate’s native API, `update()` historically reattaches a detached instance to the session, but it can fail if another instance with the same identifier is already associated with that session. Exact APIs and behavior depend on the Hibernate version.
+
+In modern JPA-oriented code, I use `merge()` when its semantics are appropriate, assign or use the returned managed instance, and be careful with partial objects because merging detached state can overwrite fields. For an entity already managed in the current transaction, changing its fields is usually enough for dirty checking.
+</details>
+
+<details>
+<summary><strong>Q57. What is the difference between `persist()` and `merge()`?</strong></summary>
+
+**Answer — what the interviewer is checking:** JPA entity lifecycle semantics.
+
+`persist()` makes a new entity managed and schedules it for insertion; it is intended for new entities. `merge()` copies state from a new or detached object into a managed instance and returns that instance. The returned object should be used because it is the managed instance. Both operations interact with the persistence context and transaction; the actual SQL timing may depend on flush behavior and identifier generation.
+</details>
+
+<details>
+<summary><strong>Q58. How do you handle global exceptions using `@ControllerAdvice`?</strong></summary>
+
+**Answer — what the interviewer is checking:** Centralized REST error handling and API consistency.
+
+In Spring MVC, `@ControllerAdvice` lets a class apply cross-cutting controller behavior across controllers. With `@ExceptionHandler` methods, it can map known exceptions to appropriate HTTP status codes and a consistent error body. I include a stable error code, safe user-facing message and correlation identifier where appropriate, while keeping internal stack traces and sensitive details out of the response. I avoid converting every failure to HTTP 200 or exposing raw exception messages.
+</details>
+
+## 10. Caching, Pagination and Data Volume
+
+<details>
+<summary><strong>Q59. What is caching, and why is it used?</strong></summary>
+
+**Answer — what the interviewer is checking:** Latency reduction, cache correctness and invalidation trade-offs.
+
+Caching stores reusable results closer to the application so repeated requests can avoid expensive computation, database access or remote calls. It can reduce latency and backend load, but it introduces consistency, expiration, invalidation, memory and multi-instance coordination concerns. My resume lists Redis and Hazelcast as caching technologies.
+
+I decide what is safe to cache, define TTL and invalidation rules, avoid caching sensitive data without appropriate controls, and monitor hit rate, eviction and stale-data behavior. Cache misses must remain correct, and the system should degrade safely if the cache is unavailable.
+</details>
+
+<details>
+<summary><strong>Q60. What is pagination, and why is it required?</strong></summary>
+
+**Answer — what the interviewer is checking:** Scalability, API usability and data access efficiency.
+
+Pagination divides a large result set into smaller pages instead of returning every record at once. It reduces response size and memory use, improves perceived responsiveness and lets clients navigate large datasets. A page commonly includes items plus metadata such as page number, page size and total count, though totals can be expensive to compute.
+
+For stable ordering, I use a deterministic sort with a unique tie-breaker. For very large or frequently changing datasets, cursor/keyset pagination can be more efficient and stable than offset pagination.
+</details>
+
+<details>
+<summary><strong>Q61. How does pagination work at the database level?</strong></summary>
+
+**Answer — what the interviewer is checking:** Query design, ordering and offset costs.
+
+With offset pagination in MySQL, a query can use `ORDER BY ... LIMIT pageSize OFFSET offset`. The database must identify and skip the offset rows, so very large offsets can become expensive. An index aligned with filtering and ordering can help. Keyset pagination instead uses the last seen sort key, for example `WHERE id > :lastId ORDER BY id LIMIT :pageSize`, which can be more efficient for sequential navigation when the ordering and cursor semantics are appropriate.
+
+I make the order deterministic and ensure that filters, indexes and sort fields match the workload.
+</details>
+
+<details>
+<summary><strong>Q62. How do you implement pagination in a REST API?</strong></summary>
+
+**Answer — what the interviewer is checking:** API contract, validation and consistent database behavior.
+
+A page-based API might accept `page`, `size`, `sort` and filters, validate sensible limits, and return a page of items with metadata. The backend translates those values into a database query and returns a stable order. I cap maximum page size to prevent clients from requesting huge result sets, validate sort fields rather than concatenating arbitrary input into SQL, and define behavior for empty or out-of-range pages.
+
+For large datasets, I consider cursor pagination. I also ensure that authorization and tenant filters are applied before pagination, not after records have been fetched.
+</details>
+
+<details>
+<summary><strong>Q63. How many records can your system handle, and how many can be uploaded at a time?</strong></summary>
+
+**Answer — what the interviewer is checking:** Capacity reasoning, limits and whether you distinguish measured facts from guesses.
+
+I would not give a number without evidence from the specific system. Capacity depends on record size, schema and indexes, query patterns, concurrency, infrastructure, transaction size, network throughput and service-level targets. I would establish limits through representative load testing and production metrics.
+
+For uploads, I would identify the configured request/file-size limit, validate the number and size of records, process large inputs in bounded batches or streams, and use transactions or checkpoints appropriate to the use case. I would report measured throughput and tested limits, including failure behavior, rather than assuming the database’s theoretical maximum is the application’s capacity.
+
+**Personalize:** Add the actual tested capacity, batch size and measurement conditions for the relevant project.
+</details>
+
+## 11. Production, Current Work and Project Narratives
+
+<details>
+<summary><strong>Q64. Explain your project, roles and responsibilities.</strong></summary>
+
+**Answer — what the interviewer is checking:** Ability to explain domain, architecture, contribution and delivery.
+
+I select the project most relevant to the role and summarize it in four parts: business purpose, high-level architecture, my responsibilities and a specific result. For DSPRO, I can describe a direct-selling platform handling distributor operations, orders, volume processing, commissions and reporting. My responsibilities included Java/Spring Boot REST services, enhancements and defect fixes, migrating OrientDB to MySQL, performance tuning, Java 17 upgrades, CI/CD and database migration processes, quality/security remediation, code reviews and production support.
+
+For the payment service, I explain regional PSP checkout URL generation, JWT/HMAC validation, webhook processing, reliable retries/timeouts/idempotency and security/privacy requirements. I avoid listing every technology without explaining why it was used.
+</details>
+
+<details>
+<summary><strong>Q65. Explain your tasks, challenges and solutions in a project.</strong></summary>
+
+**Answer — what the interviewer is checking:** Depth of contribution and structured storytelling.
+
+I choose one task and explain: the business need, the system area affected, constraints, the approach I took, alternatives considered, implementation details, testing and outcome. A strong example from the resume is the DSPRO database migration from OrientDB to MySQL. I would discuss how I mapped the existing data model to relational tables, preserved relationships and data integrity, validated migrated data, tuned queries and supported deployment.
+
+**Personalize:** Add the exact migration strategy, validation method and outcome you personally worked on. Do not invent record counts or performance percentages.
+</details>
+
+<details>
+<summary><strong>Q66. How do you handle exceptions and failures in an external integration?</strong></summary>
+
+**Answer — what the interviewer is checking:** Resilience, failure classification and safe retries.
+
+For an external service, I distinguish retryable failures such as selected transient network errors or rate limits from non-retryable validation or business failures. I use timeouts, bounded retries with backoff and jitter, and idempotency where duplicate requests could create side effects. I log correlation identifiers and sanitized failure context, define clear status transitions and alert on persistent failure. For payment webhooks, I verify the signature, reject invalid payloads, handle duplicate delivery safely and avoid trusting the event without validation.
+</details>
+
+<details>
+<summary><strong>Q67. How do you ensure a payment flow is reliable?</strong></summary>
+
+**Answer — what the interviewer is checking:** Transaction correctness, security and distributed-systems failure handling.
+
+A payment integration must treat the external provider as an independent system that can time out, retry notifications or return ambiguous results. My resume describes checkout URL generation, JWT verification, HMAC-SHA256 verification for incoming payloads, idempotency, retries, timeouts and asynchronous webhook processing. I validate requests, protect sensitive information, make state transitions idempotent, verify webhook authenticity, and reconcile ambiguous outcomes rather than assuming a timeout means the payment failed. Integration tests should cover success, failure, duplicate events, invalid signatures, delayed callbacks and retry behavior.
+</details>
+
+## 12. Git, IDEs and Everyday Developer Workflow
+
+<details>
+<summary><strong>Q68. Which IDE do you use, and what shortcuts do you commonly use?</strong></summary>
+
+**Answer — what the interviewer is checking:** Practical development workflow and ability to navigate code efficiently.
+
+My resume lists IntelliJ IDEA, Eclipse and VS Code. I choose based on the project and team setup. Common Eclipse shortcuts include `Ctrl+Shift+R` to open a resource, `Ctrl+Shift+T` to open a type, `Ctrl+1` for quick fixes, `F3` to open a declaration, `Ctrl+Shift+F` to format code and `Ctrl+Shift+O` to organize imports. In IntelliJ IDEA, useful shortcuts include `Shift` twice for Search Everywhere, `Ctrl+N` to find a class, `Ctrl+Shift+N` to find a file and `Alt+Enter` for intention actions on Windows/Linux.
+
+Shortcuts can vary by OS and keymap, so I confirm the configured keymap rather than relying on memory.
+</details>
+
+<details>
+<summary><strong>Q69. Which Git commands do you use regularly?</strong></summary>
+
+**Answer — what the interviewer is checking:** Safe source-control workflow and collaboration.
+
+```bash
+git status
+git switch -c feature/my-change
+git fetch origin
+git pull --rebase origin main
+git diff
+git diff --staged
+git add <files>
+git commit -m "Describe the change"
+git push -u origin feature/my-change
+git log --oneline --graph --decorate
+git show <commit>
+git stash
+git stash pop
+```
+
+I check `git status` and review the diff before committing. I fetch before integrating remote changes, follow the repository’s merge/rebase policy, and avoid force-pushing shared branches unless the team process explicitly allows a safe form such as `--force-with-lease`. I do not commit secrets or unrelated files.
+</details>
+
+<details>
+<summary><strong>Q70. How do you approach a failed build or deployment?</strong></summary>
+
+**Answer — what the interviewer is checking:** Structured diagnosis across code, configuration and pipeline stages.
+
+I identify the failing stage first: compile, unit test, packaging, image build, deployment or startup. I inspect the first meaningful error in the logs, compare the change with the last successful build, verify dependency and environment configuration, and reproduce the issue locally where possible. I distinguish a code defect from a pipeline or environment issue, make a minimal fix, rerun the relevant checks and confirm the deployed artifact and health status. If rollback is required, I follow the team's release procedure and communicate impact.
+</details>
+
+## 13. Project Delivery, Collaboration and Behavioural Stories
+
+<details>
+<summary><strong>Q71. Tell me about a time you solved a problem outside your normal project scope.</strong></summary>
+
+**Answer — what the interviewer is checking:** Initiative, judgment and collaboration beyond assigned tickets.
+
+Choose a real example where you noticed a risk or dependency that was not formally assigned to you. Explain how you identified it, why it mattered, how you aligned with the owner, what you did within your authority, and the outcome. It could involve a deployment issue, a security finding, a missing test, a data migration risk or a documentation gap, if one of those actually happened.
+
+I would make clear how I avoided stepping on another team’s ownership: I raised the issue, agreed on the next step and helped drive it to closure.
+
+**Personalize:** The resume lists security remediation, CI/CD, migration and production support, but does not specify one out-of-scope incident. Use a true example.
+</details>
+
+<details>
+<summary><strong>Q72. How do you estimate work and manage delivery commitments?</strong></summary>
+
+**Answer — what the interviewer is checking:** Planning, uncertainty management and transparency.
+
+I break work into understandable tasks, identify unknowns and dependencies, compare it with similar work, and discuss assumptions during refinement. I include development, tests, review, integration and deployment effort rather than estimating coding alone. If new information changes the estimate, I communicate early and offer options such as reducing scope, splitting the delivery or moving the date. I avoid hiding risk until the sprint ends.
+</details>
+
+<details>
+<summary><strong>Q73. How do you handle disagreement with a teammate about a technical approach?</strong></summary>
+
+**Answer — what the interviewer is checking:** Collaboration, evidence and decision-making.
+
+I clarify the shared goal and the constraints first, then compare the approaches using correctness, complexity, security, performance, operability and maintenance cost. I use a small proof of concept or measurements if the decision is uncertain. I make trade-offs explicit and follow the agreed decision process. Once a decision is made, I support it unless new evidence or a serious risk requires reopening it.
+</details>
+
+<details>
+<summary><strong>Q74. What is the difference between a technical problem and a product problem?</strong></summary>
+
+**Answer — what the interviewer is checking:** Ability to identify whether a feature is failing technically or solving the wrong need.
+
+A technical problem means the implementation does not meet the required behavior or quality—for example, incorrect output, high latency or a security flaw. A product problem means the feature may work as designed but the design, workflow or assumptions do not solve the user’s actual need. I validate technical behavior with tests and measurements, and validate product fit with the product owner, users or stakeholders. Some incidents involve both, so I avoid assuming that a technically correct implementation is automatically the right product outcome.
+</details>
+
+<details>
+<summary><strong>Q75. How do you know when a feature is ready to ship?</strong></summary>
+
+**Answer — what the interviewer is checking:** Definition of done and production readiness.
+
+I verify that acceptance criteria are met, code review is complete, relevant automated tests pass, security and quality findings are addressed or explicitly accepted, and the change is compatible with the target environment. I check configuration, migration and rollback needs, logging/monitoring and operational dependencies. I coordinate with QA and release owners, communicate known limitations and verify the deployed behavior. “It works on my machine” is not enough for a production-ready change.
+</details>
+
+## 14. Preparation Checklist — Personal Facts to Fill In
+
+<details>
+<summary><strong>Q76. What details should I prepare before using these answers in an interview?</strong></summary>
+
+**Answer — what the interviewer is checking:** Whether your answers are authentic, specific and defensible under follow-up questions.
+
+Prepare a one-page fact sheet with:
+
+1. The actual reason for your move from full-stack work toward frontend-focused responsibilities, if that description fits your career.
+2. The precise greenfield project scope and architecture decisions you personally made.
+3. One genuine decision that was reversed, including the evidence and outcome.
+4. The Microsoft project name and a real Severity 2 incident, if this is part of your experience. The resume text supplied here does not establish it.
+5. One example of changing requirements or UX feedback and how you reduced rework.
+6. One example of a code-quality or testing improvement you advocated.
+7. One real cross-team blocker and how you handled it.
+8. One genuine wrong-direction/course-correction story.
+9. A real performance investigation with tools, baseline, result and measurement conditions.
+10. The Java version, record counts, upload limits and performance figures for the specific project being discussed.
+11. The exact part you implemented versus what the team or architect decided.
+12. A concise project explanation: business goal, architecture, your role, challenge, solution, tests and outcome.
+
+Use STAR (Situation, Task, Action, Result) for behavioural questions, but spend most of the answer on your own actions and the reasoning behind them. Do not invent incident details, team structures, metrics or architecture decisions.
+</details>
+
