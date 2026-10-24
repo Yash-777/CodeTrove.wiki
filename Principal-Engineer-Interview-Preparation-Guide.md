@@ -1,4 +1,23 @@
 # Principal Engineer Interview Preparation Guide
+
+
+Good morning, and thank you for giving me this opportunity to introduce myself.
+
+My name is Yashwanth Merugu. I have over 11 years of experience in software development, mainly working with Java, Spring Boot, Microservices, and web technologies.
+
+Currently, I am working as a Principal Engineer at Innominds. I have been involved in projects for clients such as Royal Enfield and Vorwerk.
+
+In my current projects, I work on Java-based payment microservices, payment gateway integrations, JWT and HMAC security, and webhook processing. I also work with Node.js, GraphQL, and Firebase Firestore to develop backend services from scratch.
+
+Previously, I worked on the DSPRO platform, where I developed REST APIs and microservices using Java and Spring Boot. I was also involved in migrating a database from OrientDB to MySQL and improving application performance through Java profiling and SQL query optimization.
+
+My technical skills include Java 8 and 17, Spring Boot, Microservices, REST APIs, Angular, SQL databases, Docker, Jenkins, and unit testing.
+
+Apart from development, I participate in code reviews, requirement discussions, production issue resolution, and mentoring team members. I enjoy learning new technologies and building reliable, maintainable applications.
+
+That’s a brief introduction about me. Thank you.
+
+
 ## Resume-based questions and answers — Yashwanth Merugu
 
 > **How to use this guide**
