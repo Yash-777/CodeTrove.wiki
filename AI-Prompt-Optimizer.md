@@ -1,4 +1,22 @@
 
+
+
+
+
+GaurdRails: Chat box: https://aws.amazon.com/compare/the-difference-between-graphql-and-rest/ return proper response `Sorry, I can only answer questions related to AWS products and services.`
+
+
+In GitHub Copilot, you can define specialized agents for Code Review, Bug Fixing, and Unit Test generation using separate agent configuration files.
+```
+your-project/
+└── .github/
+    ├── copilot-instructions.md    → Common project rules (Java version, framework, coding standards, secret restrictions).
+    └── agents/                    → Role-specific agent instructions, tools, and responsibilities.
+        ├── code-review.agent.md
+        ├── bug-fix.agent.md
+        └── unit-test.agent.md
+```
+
 ---
 
 #### professional self-introduction
