@@ -15,6 +15,18 @@ https://**github**.com/Yash-777/CodeTrove
  * [GitMCP Documentation Server](https://gitmcp.io/)
     - https://**gitmcp.io**/Yash-777/CodeTrove
     - https://**gitmcp.io**/react/react
+ * GitHub1s is a browser-based code explorer built on VS Code. Browse files, search code, and review changes without cloning a repository. Connect your preferred model to the built-in AI chat for help understanding the code. `https://github1s.com/Yash-777/CodeTrove`
+<div class="github1s-notification"><div class="notification-main"><div class="notification-title">ATTENTION: This page is NOT officially provided by GitHub.</div><div class="notification-content">GitHub1s is an open source project, which is not officially provided by GitHub. <a class="notification-link" href="https://github.com/conwnet/github1s" target="_blank">See more</a></div></div><div class="notification-footer"><button class="notification-confirm-button">OK</button><div class="notification-show-me-again"><input type="checkbox" checked="">Don't show me again</div></div></div>
+
+```
+https://git.com/Yash-777/CodeTrove
+CodeTrove	302 Found	document / Redirect
+
+https://company.ai/
+company.ai	304	document	git.com/Yash-777/CodeTrove
+```
+
+
 
 -----
 
