@@ -2,21 +2,10 @@
 Gif Images: https://chatgpt.com/c/6aed9a41-b8b0-83ee-bffc-471551495322
 
 ```
-for existing add the below repair or autfix similar to https://jsonlint.com/json-repair provide the message what it has done as validation message
-
-Common Issues We Fix
-Trailing commas : {"a": 1,} → {"a": 1}
-Single quotes: {'a': 1} → {"a": 1}
-Unquoted keys: {a: 1}→{"a": 1}
-Missing commas: {"a": 1 "b": 2}→{"a": 1, "b": 2}
-Comments: {"a": 1} // note → {"a": 1}
-Truncated: {"a": [1, 2 → {"a": [1, 2]}
-
-https://jsonlint.com/json-repair
-Invalid JSON: Unexpected token ']', ..." 3, ], "... is not valid JSON    [ADD: Auto-Fix: Removed trailing commas similar to https://jsonlint.com/json-repair]
-Comments detected in JSON. Standard JSON does not support comments. Remove all // and /* */ comments.  Auto-Fix: Remove Comments
-
-and also add <span class="switch-label">Sort keys</span> for json and jsonL with sample options and above data
+github: 
+https://yash-777.github.io/public/images/URL%20Anatomy_%20A%20Visual%20Guide.png  404 - There isn't a GitHub Pages site here.
+https://yash-777.github.io/CodeTrove/public/images/URL%20Anatomy_%20A%20Visual%20Guide.png 404 - File not found
+local: http://localhost:5173/public/images/URL%20Anatomy_%20A%20Visual%20Guide.png Working
 ```
 
 ```
