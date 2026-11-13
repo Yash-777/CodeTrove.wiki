@@ -1,249 +1,74 @@
 
 Gif Images: https://chatgpt.com/c/6aed9a41-b8b0-83ee-bffc-471551495322
 
-
 ```
-Remove:
-http://localhost:5173/#/content/tree/api-integration/rest/http-methods
-http://localhost:5173/#/content/tree/api-integration/rest/status-codes
+for existing add the below repair or autfix similar to https://jsonlint.com/json-repair provide the message what it has done as validation message
 
-redirect to 
-http://localhost:5173/#/content/tree/networking/protocols/http-https
+Common Issues We Fix
+Trailing commas : {"a": 1,} → {"a": 1}
+Single quotes: {'a': 1} → {"a": 1}
+Unquoted keys: {a: 1}→{"a": 1}
+Missing commas: {"a": 1 "b": 2}→{"a": 1, "b": 2}
+Comments: {"a": 1} // note → {"a": 1}
+Truncated: {"a": [1, 2 → {"a": [1, 2]}
 
-HTTP/HTTPS & Redirects -> change to -> HTTP/HTTPS - Status-codes
+https://jsonlint.com/json-repair
+Invalid JSON: Unexpected token ']', ..." 3, ], "... is not valid JSON    [ADD: Auto-Fix: Removed trailing commas similar to https://jsonlint.com/json-repair]
+Comments detected in JSON. Standard JSON does not support comments. Remove all // and /* */ comments.  Auto-Fix: Remove Comments
 
-https://scastie.scala-lang.org/api/progress-sse/m13DCH7sTIONTs3uA77aTg
-502 Bad Gateway: cloudflare
-```
-
-```
-  function isNavigationPartition(node) { // CodeTrove\src\layout\Sidebar.jsx
-    //return node.key === 'core' || node.key === 'advanced';
-    return node.path === 'languages/java/core' || node.path === 'languages/java/advanced';
-  }
+and also add <span class="switch-label">Sort keys</span> for json and jsonL with sample options and above data
 ```
 
-CodeTrove\src\components\MermaidDiagram.jsx
-```jsx
-import { useEffect, useId, useState } from 'react';
-import './MermaidDiagram.css';
-
-let mermaidInitialized = false;
-
-export default function MermaidDiagram({ chart, title = 'Mermaid diagram' }) {
-  const reactId = useId();
-  const diagramId = `codetrove-mermaid-${reactId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  const [rendered, setRendered] = useState({ svg: '', error: '' });
-
-  useEffect(() => {
-    let cancelled = false;
-    setRendered({ svg: '', error: '' });
-
-    async function renderDiagram() {
-      try {
-        const mermaidModule = await import('mermaid');
-        const mermaid = mermaidModule.default;
-        if (!mermaidInitialized) {
-          mermaid.initialize({
-            startOnLoad: false,
-            securityLevel: 'strict',
-            //theme: 'default', look: 'classic',
-            theme: 'redux-color', look: 'neo',
-            htmlLabels: false,
-            flowchart: {
-              theme: 'default', look: 'classic', layout: 'dagre', curve: 'linear',
-              wrappingWidth: 400, // keeps labels like "Application configuration" on one line
-            },
-          });
-          mermaidInitialized = true;
-        }
-
-        const result = await mermaid.render(diagramId, chart.trim());
-        if (!cancelled) setRendered({ svg: result.svg, error: '' });
-      } catch (error) {
-        if (!cancelled) {
-          setRendered({
-            svg: '',
-            error: error instanceof Error ? error.message : 'This Mermaid diagram could not be rendered.',
-          });
-        }
-      }
-    }
-
-    renderDiagram();
-    return () => { cancelled = true; };
-  }, [chart, diagramId]);
-
-  return (
-    <figure className="markdown-mermaid" aria-label={title}>
-      {rendered.svg ? (
-        <div className="markdown-mermaid__canvas" role="img" aria-label={title} dangerouslySetInnerHTML={{ __html: rendered.svg }} />
-      ) : rendered.error ? (
-        <div className="markdown-mermaid__fallback" role="status">
-          <p>Diagram unavailable; showing its source instead.</p>
-          <pre><code>{chart.trim()}</code></pre>
-        </div>
-      ) : (
-        <div className="markdown-mermaid__loading" role="status">Rendering diagram…</div>
-      )}
-    </figure>
-  );
-}
 ```
+add new tab for JSONL/NDJSON in the http://localhost:5173/#/build/tools/html-xml-json
 
-http://localhost:5173/#/content/tree/web-languages/markdown  move diagrams as subsectio of markdown.
+JSON vs JSONL vs NDJSON
 
+JSON - resi api's/config files/one doc structued data in multiple lines, need to load all at once and validate    
+json.load(file.js)  10mb file loaded at once  load_all.py
+[
+  { key: val },
+  { key: val },
+  { key: val }
+]
+JOSNL - LOGS & AItraining ML datasets/ millions of records, loads each individual record as saperate json, if any fails the structure skip and move to next one
+for line in f:              //stream.py - if any line broke/error skip that and move to next line
+ rec = json.loads(line)
+   process(rec)
+  { key: val }\n
+  { key: val }\n
+  { key: val }
+https://jsonlint.com/json-lines
+https://jsonltools.com/jsonl-vs-ndjson
+
+similar tools:
+https://www.jsonlify.com/
+https://jsonlines.org/validator/
+
+
+
+Feature | JSONL (JSON Lines) | Standard JSON
+-- | -- | --
+Structure | One JSON object per line | Single root object or array
+Streaming | ✅ Process line-by-line | ❌ Must parse entire file
+Appending | ✅ Just add new lines | ❌ Must rewrite entire file
+Error Handling | ✅ Skip corrupt lines | ❌ Entire file breaks
+Best For | Logs, ML datasets, streams | Configuration files, APIs
 ```
-https://www.mermaid.tools/flowchart/
-https://mermaid.ai/open-source/syntax/flowchart.html
-```
-<table>
-  <tr>
-    <th>Write Markdown</th>
-    <th>Render preview</th>
-  </tr>
-<tr> <td>
-
-````md
-```mermaid
----
-config:
-  theme: default
-  look: classic
-  layout: dagre
----
-flowchart LR
-  A[Write] --> B[Preview] --> C[Export]
-```
-````
-
-</td><td>
-
-```mermaid
----
-config:
-  theme: default
----
-flowchart LR
-  A[Write] --> B[Preview] --> C[Export]
-```
-
-</td> </tr>
-<tr> <td>
-
-````md
-```mermaid
-flowchart LR
-  A[Write] --> B[Preview] --> C[Export]
-```
-````
-
-</td><td>
-
-```mermaid
-flowchart LR
-  A[Write] --> B[Preview] --> C[Export]
-```
-
-</td> </tr>
-  <tr> <td>
-  
-````md
-```mermaid
----
-config:
-  theme: default
-  look: classic
----
-sequenceDiagram
-    participant A as Author
-    participant E as Editor
-    participant P as Markdown processor
-    participant O as HTML/PDF/site
-    A->>E: Write .md or .markdown text
-    E->>P: Preview or build
-    P->>O: Convert Markdown to output
-    O-->>A: Read, publish, print, or share
-```
-````
-
-</td><td>
-
-```mermaid
----
-config:
-  theme: default
-  look: classic
----
-sequenceDiagram
-    participant A as Author
-    participant E as Editor
-    participant P as Markdown processor
-    participant O as HTML/PDF/site
-    A->>E: Write .md or .markdown text
-    E->>P: Preview or build
-    P->>O: Convert Markdown to output
-    O-->>A: Read, publish, print, or share
-```
-
-</td> </tr>
-  <tr> <td>
-  
-````md
-```mermaid
----
-config:
-  theme: redux-color
-  look: neo
----
-sequenceDiagram
-    participant A as Author
-    participant E as Editor
-    participant P as Markdown processor
-    participant O as HTML/PDF/site
-    A->>E: Write .md or .markdown text
-    E->>P: Preview or build
-    P->>O: Convert Markdown to output
-    O-->>A: Read, publish, print, or share
-```
-````
-
-</td><td>
-
-```mermaid
----
-config:
-  theme: redux-color
-  look: neo
----
-sequenceDiagram
-  autonumber
-  actor Customer
-  participant Web as Web app
-  participant API as API gateway
-  participant Bank
-  Customer->>Web: Place order
-  Web->>API: POST /orders
-  activate API
-  API->>Bank: Authorise payment
-  Bank-->>API: Approved
-  API-->>Web: 201 Created
-  deactivate API
-  Web-->>Customer: Order confirmed
-  Note over Customer,Bank: One order, one transaction
-```
-
-</td> </tr>
-
-</table>
-
----
-
 
 
 ```
-http://localhost:5173/#/build/tools/cryptography
-Keccak-384 Hash Generator Online: https://www.javainuse.com/keccak-384
+HTTP Status Codes
 
-https://www.javainuse.com/json2graphql
+similar to https://jsonlint.com/datasets/http-status-codes in json format sample inputs with dropdown sample options related 1XX/2XX/3XX/4XX/5XX/ALL as input and convert to JSONL/JSON similar/same UI of JOSN with all the options http://localhost:5173/#/build/tools/html-xml-json - create user-friendly options
+```
+
+```
+github interactive
+  gitmastery.me
+```
+
+```
+tool:
+  https://jsfiddle.net/vnkuZ/?utm_source=website&utm_medium=embed&utm_campaign=vnkuZ
 ```
