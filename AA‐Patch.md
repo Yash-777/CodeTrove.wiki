@@ -1,360 +1,295 @@
 
 `$ git diff -- . ':(exclude)*.svg' ':(exclude)*.patch' > D://svg-image-lightbox.patch`
 
-````md
-diff --git a/src/components/MarkdownContent.css b/src/components/MarkdownContent.css
-index a547f3a..ed4f6ab 100644
---- a/src/components/MarkdownContent.css
-+++ b/src/components/MarkdownContent.css
-@@ -29,8 +29,19 @@
- 
- .markdown-p { font-size: 1rem; line-height: 1.6; margin: 0.75rem 0; color: var(--color-text-primary); }
- .markdown-ul,
--.markdown-ol { margin: 1rem 0; padding-left: 2rem; }
--.markdown-li { margin: 0.5rem 0; line-height: 1.6; color: var(--color-text-primary); }
-+.markdown-ol { 
-+  /* margin: 1rem 0; padding-left: 2rem; */
-+  background: var(--tint);
-+  border-radius: 8px;
-+  padding: 12px 18px 12px 36px;
-+  margin: 0;
-+}
-+/* ---------- list items ---------- */
-+.markdown-li {
-+  margin: 0.4rem 0;
-+  line-height: 1.3;
-+  color: var(--color-text-primary);
-+}
- 
- .markdown-li input[type='checkbox'] {
-   margin: 0 0.45rem 0 0;
-@@ -61,7 +72,8 @@
-   padding: 0.2rem 0.4rem;
-   border-radius: 3px;
-   font-family: 'Monaco', 'Courier New', monospace;
--  font-size: 0.9em;
-+  font-size: 0.88em;
-+
- }
- 
- .markdown-image {
-@@ -106,9 +118,78 @@
-   color: var(--color-text-secondary);
- }
- 
--.markdown-details { margin: 1rem 0; padding: 0.75rem 1rem; border: 1px solid var(--color-border); border-radius: 8px; color: var(--color-text-primary); }
-+/* .markdown-details { margin: 1rem 0; padding: 0.75rem 1rem; border: 1px solid var(--color-border); border-radius: 8px; color: var(--color-text-primary); }
- .markdown-summary { cursor: pointer; font-weight: 600; }
--.markdown-details[open] > .markdown-summary { margin-bottom: 0.75rem; }
-+.markdown-details[open] > .markdown-summary { margin-bottom: 0.75rem; } */
-+
-+/* ---------- details block ---------- */
-+.markdown-details {
-+  margin: 0.5rem 0;
-+  padding: 0.75rem 1rem;
-+  border: 1px solid var(--color-border);
-+  border-radius: 8px;
-+  color: var(--color-text-primary);
-+}
-+/* ---------- question row ---------- */
-+.markdown-summary {
-+  display: flex;
-+  gap: 10px;
-+  cursor: pointer;
-+  list-style: none;
-+  font-weight: 600;
-+  line-height: 1.4;
-+}
-+
-+.markdown-summary::-webkit-details-marker {
-+  display: none;
-+}
-+
-+.markdown-summary::before {
-+  content: "+";
-+  flex: none;
-+  width: 1ch;
-+  font-weight: 700;
-+  color: var(--accent);
-+}
-+
-+.markdown-details[open] > .markdown-summary::before {
-+  content: "\2212"; /* minus sign */
-+}
-+
-+.markdown-details[open] > .markdown-summary {
-+  padding-bottom: 0.5rem;
-+  border-bottom: 1px solid var(--line);
-+}
-+
-+.markdown-summary:focus-visible {
-+  outline: 2px solid var(--accent);
-+  outline-offset: 2px;
-+}
-+
-+/* ---------- answer area ---------- */
-+.markdown-summary-line {
-+  padding: 4px 0 0;
-+}
-+
-+.markdown-summary-line p {
-+  margin: 9px 0;
-+}
-+
-+.markdown-summary-line ul,
-+.markdown-summary-line ol {
-+  margin: 8px 0;
-+  padding-left: 22px;
-+}
-+
-+.markdown-summary-line code {
-+  padding: 1px 5px;
-+  border-radius: 4px;
-+  font-size: 0.88em;
-+  background: var(--code);
-+}
-+
-+details[open]>summary::before{content:"\2212"}
-+details[open]>summary{border-bottom:1px solid var(--line)}
- 
- [data-theme='dark'] .markdown-inline-code { background-color: rgba(255, 255, 255, 0.1); }
- /* [data-theme='dark'] .markdown-th { background-color: rgba(255, 255, 255, 0.1); }
-@@ -176,15 +257,19 @@
- }
- 
- /* ---------- Word-style tables (defaults come from :root) ---------- */
--:root {
--  --tbl-color: #4472c4;
--  --tbl-head-text: #ffffff;
-+:root { /* src\index.css */
-+  --tbl-color: #6793e1;
-+  --tbl-head-text: #000000;
-+  /* --tbl-color: #4472c4; */
-+  /* --tbl-head-text: #ffffff; */
- }
-+
- /* Optional per-table override via wrapper div (still works, no longer required) */
- .md-table-orange { --tbl-color: #ed7d31; }
- .md-table-gray   { --tbl-color: #7f7f7f; }
- .md-table-gold   { --tbl-color: #ffc000; --tbl-head-text: #1f1f1f; }
- .md-table-blue   { --tbl-color: #4472c4; }
-+.md-table-blue-light   { --tbl-color: #6793e1; }
- .md-table-green  { --tbl-color: #70ad47; }
- 
- .markdown-table {
-@@ -199,7 +284,7 @@
-   padding: 0.2rem 0.3rem;  /* padding: 0.6rem 0.75rem;  */
-   /* text-align: left; */
-   vertical-align: top;
--  border: 2px solid var(--tbl-line); /* border: 1px solid var(--tbl-line); */
-+  border: 1.5px solid var(--tbl-line); /* border: 1px solid var(--tbl-line); */
- }
- 
- .markdown-th {
-@@ -215,3 +300,5 @@
- 
- /* HTML tables that put the header <tr> inside <tbody>: don't tint it */
- .markdown-tbody .markdown-tr:has(> .markdown-th) { background: transparent; }
-+
-+/* code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em} markdown-inline-code */
-\ No newline at end of file
-diff --git a/src/components/MarkdownContent.jsx b/src/components/MarkdownContent.jsx
-index c7c9f29..3bc6066 100644
---- a/src/components/MarkdownContent.jsx
-+++ b/src/components/MarkdownContent.jsx
-@@ -340,11 +340,39 @@ export default function MarkdownContent({ children }) {
-             </blockquote>
-           );
-         },
--        details: ({ node, ...props }) => <details className="markdown-details" {...props} />,
--        summary: ({ node, ...props }) => <summary className="markdown-summary" {...props} />,
-+        // details: ({ node, ...props }) => <details className="markdown-details" {...props} />,
-+        // summary: ({ node, ...props }) => <summary className="markdown-summary" {...props} />,
-+        details: Details,
-+        summary: Summary,
-       }}
-     >
-       {children}
-     </ReactMarkdown>
-   );
- }
-+
-+import React from "react";
-+// import rehypeRaw from "rehype-raw";
-+// import remarkGfm from "remark-gfm";
-+const Summary = ({ node, ...props }) => (
-+  <summary className="markdown-summary" {...props} />
-+);
-+
-+const Details = ({ node, children, ...props }) => {
-+  const items = React.Children.toArray(children);
-+
-+  // find the <summary> element
-+  const isSummary = (child) =>
-+    React.isValidElement(child) &&
-+    (child.type === Summary || child.props?.node?.tagName === "summary");
-+
-+  const summary = items.find(isSummary);
-+  const rest = items.filter((child) => !isSummary(child));
-+
-+  return (
-+    <details className="markdown-details" {...props}>
-+      {summary}
-+      <div className="markdown-summary-line"/>{rest}
-+    </details>
-+  );
-+};
-\ No newline at end of file
-diff --git a/src/index.css b/src/index.css
-index 32603a8..7601951 100644
---- a/src/index.css
-+++ b/src/index.css
-@@ -18,13 +18,42 @@
-   --color-accent: #ff6a3d;       /* warm coral - the one deliberate highlight color */
-   --color-accent-soft: #ffe4d9;
- 
-+  --color-bg-secondary: #eef0f4;  /* secondary background for code blocks, etc. */
-+  --color-bg-tertiary: #f0f1f5;   /* tertiary background for code blocks, etc. */
-+
-   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
- 
-   --sidebar-width: 260px;
-   --sidebar-width-collapsed: 64px;
-+
-+  /* ---------- Word-style tables ---------- */
-+  --tbl-color: #6793e1;
-+  --tbl-head-text: #000000;
-+
-+  /* ---------- details block ---------- */
-+  /* --color-border: #d9dee7;  --color-text-primary: #1d2330; */
-+  --line: #d9dee7;
-+  --accent: #1f5fd1;
-+  --tint: #eaf1fd;
-+  --code: #eef0f4;
- }
- 
-+/* Dark theme: same variable names, different values - every
-+   component that reads var(--color-bg) etc. switches automatically.
-+   Applied by ThemeContext.jsx setting data-theme="dark" on <html>.
-+@media (prefers-color-scheme: dark) {
-+  :root {
-+    --color-border: #2e3441;
-+    --color-text-primary: #e6e9ef;
-+    --line: #2e3441;
-+    --accent: #7aa7ff;
-+    --tint: #1d2740;
-+    --code: #262b36;
-+  }
-+}
-+*/
-+
- /* Dark theme: same variable names, different values - every
-    component that reads var(--color-bg) etc. switches automatically.
-    Applied by ThemeContext.jsx setting data-theme="dark" on <html>. */
-@@ -37,6 +66,11 @@
-   --color-muted: #9aa0ae;
-   --color-accent: #ff8a63;
-   --color-accent-soft: #3a2620;
-+
-+  --line: #2e3441;
-+  --accent: #7aa7ff;
-+  --tint: #1d2740;
-+  --code: #262b36;
- }
- 
- * {
-diff --git a/src/utils/tableTheme.js b/src/utils/tableTheme.js
-index fe9ad6d..bc1c753 100644
---- a/src/utils/tableTheme.js
-+++ b/src/utils/tableTheme.js
-@@ -1,43 +1,44 @@
--const KEY = 'codetrove.tableTheme';
--
--export const TABLE_PRESETS = [
--  { name: 'Blue',   color: '#4472c4' },
--  { name: 'Orange', color: '#ed7d31' },
--  { name: 'Gray',   color: '#7f7f7f' },
--  { name: 'Gold',   color: '#ffc000' },
--  { name: 'Green',  color: '#70ad47' },
--];
--
--export const DEFAULT_TABLE_COLOR = TABLE_PRESETS[0].color;
--
--// Pick black or white header text for readable contrast
--function headText(hex) {
--  const n = parseInt(hex.slice(1), 16);
--  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
--  return (0.299 * r + 0.587 * g + 0.114 * b) > 160 ? '#1f1f1f' : '#ffffff';
--}
--
--export function applyTableColor(hex) {
--  const root = document.documentElement.style;
--  root.setProperty('--tbl-color', hex);
--  root.setProperty('--tbl-head-text', headText(hex));
--}
--
--export function getSavedTableColor() {
--  try { return localStorage.getItem(KEY) || DEFAULT_TABLE_COLOR; }
--  catch { return DEFAULT_TABLE_COLOR; }
--}
--
--export function saveTableColor(hex) {
--  try { localStorage.setItem(KEY, hex); } catch { /* ignore */ }
--  applyTableColor(hex);
--}
--
--export function resetTableColor() {
--  try { localStorage.removeItem(KEY); } catch { /* ignore */ }
--  applyTableColor(DEFAULT_TABLE_COLOR);
--}
--
--export function initTableTheme() {
--  applyTableColor(getSavedTableColor());
--}
-\ No newline at end of file
-+const KEY = 'codetrove.tableTheme';
-+
-+export const TABLE_PRESETS = [
-+  { name: 'Blue',   color: '#4472c4' },
-+  { name: 'Light Blue',   color: '#6793e1' },
-+  { name: 'Orange', color: '#ed7d31' },
-+  { name: 'Gray',   color: '#7f7f7f' },
-+  { name: 'Gold',   color: '#ffc000' },
-+  { name: 'Green',  color: '#70ad47' },
-+];
-+
-+export const DEFAULT_TABLE_COLOR = TABLE_PRESETS[1].color;
-+
-+// Pick black or white header text for readable contrast
-+function headText(hex) {
-+  const n = parseInt(hex.slice(1), 16);
-+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-+  return (0.299 * r + 0.587 * g + 0.114 * b) > 160 ? '#1f1f1f' : '#ffffff';
-+}
-+
-+export function applyTableColor(hex) {
-+  const root = document.documentElement.style;
-+  root.setProperty('--tbl-color', hex);
-+  root.setProperty('--tbl-head-text', headText(hex));
-+}
-+
-+export function getSavedTableColor() {
-+  try { return localStorage.getItem(KEY) || DEFAULT_TABLE_COLOR; }
-+  catch { return DEFAULT_TABLE_COLOR; }
-+}
-+
-+export function saveTableColor(hex) {
-+  try { localStorage.setItem(KEY, hex); } catch { /* ignore */ }
-+  applyTableColor(hex);
-+}
-+
-+export function resetTableColor() {
-+  try { localStorage.removeItem(KEY); } catch { /* ignore */ }
-+  applyTableColor(DEFAULT_TABLE_COLOR);
-+}
-+
-+export function initTableTheme() {
-+  applyTableColor(getSavedTableColor());
-+}
+```mermaid
+sequenceDiagram
+    participant P as Producer
+    participant K as Kafka
+    participant C as Consumer
+    participant D as Database
+
+    P->>K: 1. Send record
+    K-->>P: 2. Acknowledge
+    C->>K: 3. Poll record
+
+    alt At-most-once
+        C->>K: 4. Commit offset first
+        C->>D: 5. Apply side effect
+
+    else At-least-once
+        C->>D: 6. Apply side effect
+        C->>K: 7. Commit offset after success
+
+    else Kafka transaction
+        C->>K: 8. Begin transaction
+        C->>K: 9. Produce output + send offsets
+        K-->>C: 10. Commit atomically
+    end
+```
+
+![Kafka delivery semantics and failure windows](/public/messaging/kafka/delivery-semantics-flow.png)
+
+
+```mermaid
+sequenceDiagram
+    participant G as Group coordinator
+    participant A as Consumer A
+    participant B as Consumer B
+    participant T as Topic partitions
+
+    A->>G: 1. Join group
+    B->>G: 2. Join group
+
+    G->>A: 3. Assign P0
+    G->>B: 4. Assign P1
+
+    A->>T: 5. Poll P0
+    B->>T: 6. Poll P1
+
+    A--xG: 7. Heartbeat stops
+
+    G->>B: 8. Rebalance and assign P0
+
+    B->>T: 9. Resume from committed offset
+```
+
+![Kafka consumer group assignment and rebalance flow](/public/messaging/kafka/consumer-groups-flow.png)
+
+```mermaid
+sequenceDiagram
+    participant P as Producer
+    participant L as Leader broker
+    participant F as Follower replicas
+    participant C as Consumer group
+
+    P->>L: 1. Produce record with key
+    L->>L: 2. Append to partition log
+    L-->>F: 3. Replicate record
+    L-->>P: 4. Acknowledge according to acks
+
+    C->>L: 5. Fetch records
+    L-->>C: 6. Record and partition offset
+    C->>C: 7. Process and commit next offset
+```
+
+![Kafka producer and consumer record flow](/public/messaging/kafka/architecture-flow.png)
+
+```js
+// GitHub Pages serves this project below /, while local Vite serves
+// it at /. Strip Vite's public/ source-directory prefix and resolve the asset
+// against the configured base so the same Markdown works in both environments.
+const BASE = "/CodeTrove/"; // or import.meta.env.BASE_URL in the real app
+// JUST GitHub Pages base is '/CodeTrove/' else '/'
+function resolveMarkdownImageSrc(src) {
+  if (typeof src !== 'string') return src;
+
+// const normalizedSrc = src.trim();
+// if (!normalizedSrc || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(normalizedSrc)) {
+//   return normalizedSrc;
+// }
+  // 1. Trim and convert Windows backslashes -> forward slashes
+  let normalizedSrc = src.trim().replace(/\\/g, '/');
+
+  // 2. Leave empty, hash, scheme (https:, data:, mailto:) and real
+  //    protocol-relative URLs (//cdn.example.com/x.png) alone.
+  //    "//svg/x.svg" has no dot in the first segment, so it is NOT external.
+  if (
+    !normalizedSrc ||
+    /^(?:[a-z][a-z\d+.-]*:|#)/i.test(normalizedSrc) ||
+    /^\/\/[^/]+\.[^/]+/.test(normalizedSrc)
+  ) {
+    return normalizedSrc;
+  }
+
+  // 3. Collapse leading repeated slashes: //svg/a.svg -> /svg/a.svg
+  normalizedSrc = normalizedSrc.replace(/^\/{2,}/, '/');
+
+  // const base = import.meta.env.BASE_URL || '/';
+  // Works in Vite (BASE_URL) and in plain Node (falls back to your GitHub Pages base)
+  const base = (
+    (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || BASE // JUST GitHub Pages base is '/CodeTrove/' else '/'
+  ).replace(/\/?$/, '/');
+  console.log("resolveMarkdownImageSrcNew: base =", base);
+
+// Base without leading/trailing slashes: "/CodeTrove/" -> "CodeTrove", "/" -> ""
+const prefix = base.replace(/^\/+|\/+$/g, '');
+// Already prefixed with the deploy base -> return it without the leading "/"
+if (prefix && normalizedSrc.replace(/^\/+/, '').startsWith(prefix + '/')) {
+  return normalizedSrc.replace(/^\/+/, '');
+}
+  // // Already prefixed with the deploy base (e.g. /svg/JVM.svg)
+  // if (base !== '/' && normalizedSrc.startsWith(base)) {
+  //   return normalizedSrc;
+  // }
+
+  // Strip Vite's public/ source prefix and any leading slashes or ./
+  const publicPath = normalizedSrc
+    .replace(/^\.?\/?public\//, '')
+    .replace(/^\.?\/+/, '');
+
+  // Root-relative, public/-prefixed, or a bare svg/... path -> resolve against base
+  if (
+    normalizedSrc.startsWith('/') ||
+    publicPath !== normalizedSrc ||
+    /^(svg|images?|assets)\//i.test(publicPath)
+  ) {
+    //return `${base.replace(/\/?$/, '/')}${publicPath}`;
+    console.log("resolveMarkdownImageSrc: root-relative or public/ or bare asset folder, prefixing with base:", base, publicPath);
+    // No leading "/" in the result
+    return prefix ? `${prefix}/${publicPath}` : publicPath;
+  }
+console.log("resolveMarkdownImageSrc: genuinely relative path, leaving as is:", normalizedSrc);
+  return normalizedSrc;
+}
+
+function resolveMarkdownImageSrcNew(src) {
+  if (typeof src !== 'string') return src;
+
+  // 1. Normalize Windows backslashes
+  let s = src.trim().replace(/\\/g, '/');
+  if (!s) return s;
+
+  // 2. Leave real external / special URLs alone
+  if (/^(?:[a-z][a-z\d+.-]*:|#)/i.test(s)) return s;       // https:, data:, mailto:, #hash
+  if (/^\/\/[^/]+\.[^/]+/.test(s)) return s;                // //cdn.example.com/x.png
+
+  // Vite base, always ending with a single "/" (e.g. "/")
+  const base = (import.meta.env?.BASE_URL || '/').replace(/\/?$/, '/');
+  console.log("resolveMarkdownImageSrcNew: base =", base);
+
+  // Was this meant to be a site-root path?
+  const startedAtRoot = /^[./]*\//.test(s) && /^(?:\.?\/)+/.test(s);
+
+  // Strip leading ./ and / (any number)
+  s = s.replace(/^(?:\.?\/+)+/, '');
+
+  // Strip an already-present base (e.g. "CodeTrove/svg/x.svg")
+  const baseNoSlashes = base.replace(/^\/|\/$/g, '');
+  if (baseNoSlashes && (s === baseNoSlashes || s.startsWith(baseNoSlashes + '/'))) {
+    s = s.slice(baseNoSlashes.length).replace(/^\/+/, '');
+  }
+
+  // Strip Vite's public/ source folder
+  const hadPublic = /^public\//i.test(s);
+  s = s.replace(/^public\//i, '');
+
+  // Collapse accidental double slashes
+  s = s.replace(/\/{2,}/g, '/');
+
+  // Prefix base for root-relative, public/, or well-known asset folders
+  if (startedAtRoot || hadPublic || /^(svg|images?|assets)\//i.test(s)) {
+    return base + s;
+  }
+
+  return s; // genuinely relative path (e.g. "diagram.png") – leave as is
+}
+
+// Tests (with base = "/")
+console.log("SVG:", resolveMarkdownImageSrc("\\svg\\java-source-to-output.svg"));
+// -> /svg/java-source-to-output.svg
+console.log("SVG:", resolveMarkdownImageSrc("//svg/jdk-jre-jvm-architecture.svg"));
+// -> /svg/jdk-jre-jvm-architecture.svg
+console.log("IMG:", resolveMarkdownImageSrc("/images/Java-OOP-Infographic@2x.png"));
+// -> /images/Java-OOP-Infographic@2x.png
+console.log("IMG:", resolveMarkdownImageSrc("/public/images/URL%20Structure%20Explained.png"));
+// -> /images/URL%20Structure%20Explained.png
+console.log("SVG:", resolveMarkdownImageSrc("/svg/JVM.svg"));
+// -> /svg/JVM.svg (not double-prefixed)
+
+console.log("SVG:", resolveMarkdownImageSrc("\svg\java-source-to-output.svg"));
+//  \s -> s     \j -> j     (unknown escapes just drop the backslash)
+// the function receives: "svgjava-source-to-output.svg"
+
+// Use String.raw, which keeps backslashes exactly as typed:
+console.log("SVG:", resolveMarkdownImageSrc(String.raw`\svg\java-source-to-output.svg`));
+// -> SVG: /svg/java-source-to-output.svg
+
+/*
+There are three separate bugs behind your two broken URLs.
+
+Backslashes: Windows-style \svg\... ends up in the URL as %5Csvg%5C.... Convert \ to / first. (In a JS string literal, "\svg\java" silently becomes "svgjava", so use / or \\ in your test strings.)
+Double slash: CodeTrove//svg/... comes from a source like //svg/x.svg. Your ^\/\/ check treats it as a protocol-relative URL and returns it untouched. Only treat //host.tld/... as external, and collapse repeated slashes in everything else.
+base is undefined: the const base = ... line is commented out. Uncomment it, but use ?. so it doesn’t crash outside Vite.
+*/
+
+
+
+
+// ---------------- Test harness ----------------
+let passed = 0;
+let failed = 0;
+
+// Expected values are written as "/svg/a.svg" or "/CodeTrove/svg/a.svg".
+// 1. If it doesn't start with BASE, prepend BASE
+// 2. Then drop the leading "/" (the function returns paths without it)
+function normalizeExpected(expected) {
+  // Leave non-strings, empty strings, URLs, data URIs, #hash and
+  // plain relative paths ("diagram.png") alone
+  if (typeof expected !== 'string' || !expected) return expected;
+  if (/^(?:[a-z][a-z\d+.-]*:|#)/i.test(expected)) return expected;
+  if (/^\/\/[^/]+\.[^/]+/.test(expected)) return expected; // //cdn.example.com/x.png
+  if (!expected.startsWith('/')) return expected;
+
+  const withBase = expected.startsWith(BASE)
+    ? expected
+    : BASE + expected.replace(/^\/+/, '');
+
+  return withBase.replace(/^\/+/, ''); // remove starting "/"
+}
+
+function test(name, input, expected) {
+  const actual = resolveMarkdownImageSrc(input);
+  const exp = normalizeExpected(expected);
+  const ok = Object.is(actual, exp);
+  ok ? passed++ : failed++;
+  console.log(`${ok ? '✅ PASS' : '❌ FAIL'}  ${name}`);
+  if (!ok) {
+    console.log(`     input   : ${JSON.stringify(input)}`);
+    console.log(`     expected: ${JSON.stringify(exp)}`);
+    console.log(`     actual  : ${JSON.stringify(actual)}`);
+  }
+}
+
+// --- Root-relative paths ---
+test('root-relative svg',        '/svg/jdk-jre-jvm-architecture.svg',  '/svg/jdk-jre-jvm-architecture.svg');
+test('root-relative png (@2x)',  '/images/Java-OOP-Infographic@2x.png', '/images/Java-OOP-Infographic@2x.png');
+test('surrounding whitespace',   '  /svg/a.svg  ',                      '/svg/a.svg');
+
+// --- public/ prefixes ---
+test('/public/ prefix',          '/public/images/URL%20Structure%20Explained.png', '/images/URL%20Structure%20Explained.png');
+test('public/ (no slash)',       'public/images/a.png',                '/images/a.png');
+test('./public/ prefix',         './public/svg/a.svg',                 '/svg/a.svg');
+
+// --- Bare / relative asset folders ---
+test('bare svg/ path',           'svg/a.svg',                          '/svg/a.svg');
+test('bare images/ path',        'images/a.png',                       '/images/a.png');
+test('bare assets/ path',        'assets/a.png',                       '/assets/a.png');
+test('./svg/ path',              './svg/a.svg',                        '/svg/a.svg');
+
+// --- Already prefixed with base ---
+test('already has base',         '/svg/JVM.svg',             '/svg/JVM.svg');
+test('similar prefix, not base', '/CodeTroveX/a.png',                  '/CodeTroveX/a.png');
+
+// --- Should be left alone ---
+test('https URL',                'https://example.com/a.png',          'https://example.com/a.png');
+test('http URL',                 'http://example.com/a.png',           'http://example.com/a.png');
+test('data URI',                 'data:image/png;base64,AAAA',         'data:image/png;base64,AAAA');
+test('hash link',                '#section',                           '#section');
+test('protocol-relative CDN',    '//cdn.example.com/a.png',            '//cdn.example.com/a.png');
+test('plain relative file',      'diagram.png',                        'diagram.png');
+test('empty string',             '',                                   '');
+test('whitespace only',          '   ',                                '');
+test('undefined',                undefined,                            undefined);
+test('null',                     null,                                 null);
+test('number',                   42,                                   42);
+
+// --- Windows backslashes (String.raw keeps the backslashes) ---
+test('backslash path',           String.raw`\svg\java-source-to-output.svg`, '/svg/java-source-to-output.svg');
+test('backslash public path',    String.raw`\public\images\a.png`,     '/images/a.png');
+
+// --- Double slash typo ---
+test('double slash //svg/...',   '//svg/jdk-jre-jvm-architecture.svg', '/svg/jdk-jre-jvm-architecture.svg');
+
+console.log(`\nResult: ${passed} passed, ${failed} failed`);
+process.exitCode = failed ? 1 : 0;
 ```
