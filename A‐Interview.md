@@ -193,3 +193,18 @@ code {
   overflow-wrap: break-word;   /* Breaks long unbroken strings (like URLs or variable names) */
 }
 ```
+
+```js
+function applyCodeStyles() {
+  document.querySelectorAll('code').forEach((code) => {
+    Object.assign(code.style, {
+      whiteSpace: 'pre-wrap',
+      overflowWrap: 'break-word',
+      wordBreak: 'normal'
+    });
+  });
+}
+
+// Apply styles
+applyCodeStyles();
+```
