@@ -183,6 +183,11 @@ We were using it in embedded mode, which caused the sync issue. Redis gave us a 
 </details>
 
 ```
+pre code {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-all; /* Breaks text at any character to prevent overflow */
+}
 code {
   white-space: pre-wrap;       /* Preserves spaces/indentation while allowing wrapping */
   overflow-wrap: break-word;   /* Breaks long unbroken strings (like URLs or variable names) */
