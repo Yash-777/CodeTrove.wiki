@@ -70,3 +70,8 @@ Complete Website Downloader 💾
 
 ----
 
+ * https://manus.im/app?from=web
+ * https://sysdesign.simuveda.in/lab/#kafka
+ * https://gitmastery.me/playground/
+
+
